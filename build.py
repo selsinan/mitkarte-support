@@ -27,7 +27,7 @@ A1’den C2’ye 80 konuyu örneklerle çalış. On sorudan altısını doğru y
 Sınav provası|Exam practice|Prüfungstraining
 Bir bölümü seç veya süreli denemeye gir. Konuşma dökümünü düzelt ve örnek yanıtlarla karşılaştır. Açık yanıtların puanı tahminidir.|Choose one section or take a timed mock exam. Correct your transcript and compare it with sample answers. Open responses receive estimated scores.|Übe einen Teil oder absolviere eine Prüfung auf Zeit. Korrigiere dein Transkript und vergleiche es mit Beispielantworten. Offene Antworten werden geschätzt.
 Lumi’yle tanış.|Meet Lumi.|Lerne Lumi kennen.
-MitKarte şu anda iPhone’da kapalı beta aşamasında. Kısa Almanca dersleri ve gelişmeler için Instagram’da buluşalım.|MitKarte is in closed beta on iPhone. Follow along on Instagram for short German lessons and news.|MitKarte ist in der geschlossenen Betaphase für das iPhone. Auf Instagram findest du kurze Deutschlektionen und Neuigkeiten.
+MitKarte şu anda iPhone’da kapalı beta aşamasında. Kısa Almanca diyaloglar için YouTube’da, yeni dersler ve haberler için Instagram’da buluşalım.|MitKarte is in closed beta on iPhone. Watch short German conversations on YouTube and follow us on Instagram for lessons and news.|MitKarte ist in der geschlossenen Betaphase für das iPhone. Auf YouTube findest du kurze Dialoge auf Deutsch, auf Instagram neue Lektionen und Neuigkeiten.
 Instagram’da takip et|Follow on Instagram|Auf Instagram folgen
 Destek|Support|Hilfe
 Gizlilik|Privacy|Datenschutz
@@ -36,8 +36,10 @@ Lumi el sallıyor|Lumi waving|Lumi winkt
 Arkadaş daveti|Friend invitation|Freundschaftseinladung
 MitKarte yüklüyse daveti açıp arkadaş ekleyebilirsin. Henüz yüklemediysen arkadaşından beta daveti iste. Kurulumdan sonra aynı bağlantıya dokun.|Open this invitation in MitKarte to add your friend. If you don’t have the app, ask your friend for a beta invite. Tap the original link again after installation.|Öffne die Einladung in MitKarte, um die Person hinzuzufügen. Wenn du die App noch nicht hast, bitte um eine Beta-Einladung. Tippe nach der Installation erneut auf den ursprünglichen Link.
 MitKarte’de aç|Open in MitKarte|In MitKarte öffnen
+YouTube’da izle|Watch on YouTube|Auf YouTube ansehen
 """.splitlines()
 ig='https://www.instagram.com/mitkartebitte_deutsch/'
+yt='https://www.youtube.com/@MitKarteApp'
 langs=[('tr','','🇹🇷','Türkçe'),('en','-en','🇬🇧','English'),('de','-de','🇩🇪','Deutsch')]
 for i,(lang,suffix,_,_) in enumerate(langs):
     t=[escape(row.split('|')[i]) for row in copy]
@@ -51,7 +53,11 @@ for i,(lang,suffix,_,_) in enumerate(langs):
 <meta property="og:image" content="https://mitkarte.app/media/Cover.webp">
 <link rel="icon" href="media/Icon.webp"><link rel="stylesheet" href="home.css">
 </head><body>
-<header class="wrap"><nav aria-label="{t[27]}">{nav}</nav><div class="logo"><img src="media/Icon.webp" alt="">MitKarte</div><a class="ig" href="{ig}">Instagram ↗</a></header>
+<header class="wrap"><nav aria-label="{t[27]}">{nav}</nav><div class="logo"><img src="media/Icon.webp" alt="">MitKarte</div>
+<div class="social">
+<a href="{ig}" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.7" cy="6.3" r="1.25" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+<a href="{yt}" aria-label="YouTube"><svg width="24" height="20" viewBox="0 0 24 20" aria-hidden="true"><rect y="1.5" width="24" height="17" rx="5" fill="#e00"/><path d="M10 6.5 16 10 10 13.5Z" fill="white"/></svg><span>YouTube</span></a>
+</div></header>
 <main>
 <aside class="invitation wrap" hidden>
 <img src="media/Profile.webp" width="88" alt="">
@@ -75,7 +81,11 @@ for i,(lang,suffix,_,_) in enumerate(langs):
 <div><small>02 / {t[8]}</small><h2 lang="de">Du hast mich im Regen stehen lassen!</h2><p>{t[9]}</p>
 <div class="answers">{answers}</div><p role="status" id="answer"></p></div></div></section>
 <section class="wrap learn"><div><small>03 / MITKARTE</small><h2>{t[15]}</h2></div><div>{faq}</div></section>
-<section class="end"><div class="wrap"><img src="media/Profile.webp" alt="{t[28]}" loading="lazy"><div><h2>{t[22]}</h2><p>{t[23]}</p><a class="cta" href="{ig}">{t[24]} <span>↗</span></a></div></div></section>
+<section class="end"><div class="wrap"><img src="media/Profile.webp" alt="{t[28]}" loading="lazy"><div><h2>{t[22]}</h2><p>{t[23]}</p>
+<div class="social-actions">
+<a class="cta" href="{ig}">{t[24]} <span aria-hidden="true">↗</span></a>
+<a class="cta" href="{yt}">{t[32]} <span aria-hidden="true">↗</span></a>
+</div></div></div></section>
 </main><footer class="wrap"><span>© MitKarte · RevHill Global Holdings LLC</span><a href="support{suffix}.html">{t[25]}</a><a href="privacy{suffix}.html">{t[26]}</a><a href="mailto:hallo@mitkarte.app">hallo@mitkarte.app</a></footer>
 <script>
 function showInvite() {{
