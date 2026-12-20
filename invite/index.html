@@ -6,35 +6,34 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>MitKarte · Arkadaş daveti</title>
-<link rel="stylesheet" href="/site.css">
-<style>main{max-width:34rem;margin:6vh auto;padding:1.6rem;border-radius:1.6rem;background:var(--card);border:1px solid var(--line)}h1{font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.15}strong{overflow-wrap:anywhere;color:var(--accent)}[hidden]{display:none!important}.contact{padding:.75rem 1rem}aside{margin-top:2rem;color:var(--muted)}</style>
-</head>
-<body>
-<header><a class="logo" href="/"><span class="mark" aria-hidden="true">ü</span>MitKarte</a></header>
-<main>
-<h1>Birlikte Almanca çalışalım</h1>
-<section hidden><strong></strong><p id="step"></p><a class="contact" id="open"></a></section>
-<p id="invalid">Bu davet geçersiz. Yeni bir bağlantı iste.</p>
-<aside></aside>
-</main>
+<meta property="og:image" content="https://mitkarte.app/media/Profile.webp">
+<link rel="icon" href="/media/Icon.webp">
 <script>
-const texts = {
- tr:['Birlikte Almanca çalışalım','Profili kontrol et ve istersen arkadaşlık isteği gönder.','MitKarte’de aç','MitKarte henüz beta aşamasında. Uygulama yüklü değilse arkadaşından beta daveti iste. Kurulumdan sonra bu bağlantıya geri dön.','Bu davet geçersiz. Yeni bir bağlantı iste.'],
- en:['Let’s practise German together','Check the profile before sending a friend request.','Open in MitKarte','MitKarte is in beta. If you haven’t installed it, ask your friend for a beta invitation. Return to this link after installation.','Invalid invitation. Ask for a new link.'],
- de:['Lass uns zusammen Deutsch lernen','Prüfe das Profil, bevor du eine Freundschaftsanfrage sendest.','In MitKarte öffnen','MitKarte ist in der Betaphase. Bitte die Person, die dich eingeladen hat, um eine Beta-Einladung, falls du die App noch nicht hast. Öffne diesen Link nach der Installation erneut.','Ungültige Einladung. Bitte um einen neuen Link.']
-};
-const lang = navigator.language.split('-')[0];
-const t = texts[lang] || texts.en;
-document.documentElement.lang = texts[lang] ? lang : 'en';
-const el = selector => document.querySelector(selector);
-document.title = 'MitKarte · ' + t[0];
-['h1','#step','#open','aside','#invalid'].forEach((s,i)=>el(s).textContent=t[i]);
+// The username stays in the fragment, even when iOS opens this page in a browser.
+const lang = navigator.language.toLowerCase().split('-')[0];
+const home = lang === 'tr' ? '/' : lang === 'de' ? '/index-de.html' : '/index-en.html';
 const handle = location.hash.slice(1);
-if (/^[a-z0-9_]{3,24}$/.test(handle)) {
- el('strong').textContent = '@' + handle;
- el('#open').href = 'mitkarte://friend/' + handle;
- el('#invalid').hidden = true;
- el('section').hidden = false;
+if (/^[a-z0-9_]{3,24}$/.test(handle) && !location.search) {
+  location.replace(home + '#invite/' + handle);
 }
 </script>
-</body></html>
+<link rel="stylesheet" href="/home.css">
+</head>
+<body>
+<main class="wrap" style="padding-block:12vh">
+<a class="logo" href="/"><img src="/media/Icon.webp" alt="">MitKarte</a>
+<p style="margin-top:2rem">Bu davet geçersiz. Yeni bir bağlantı iste.</p>
+<a class="cta" href="/">Ana sayfa <span aria-hidden="true">→</span></a>
+</main>
+<script>
+document.documentElement.lang = lang === 'tr' || lang === 'de' ? lang : 'en';
+document.querySelectorAll('a').forEach(a => a.href = home);
+if (lang !== 'tr') {
+  document.querySelector('p').textContent = lang === 'de'
+    ? 'Ungültige Einladung. Bitte um einen neuen Link.'
+    : 'This invitation is invalid. Ask for a new link.';
+  document.querySelector('.cta').firstChild.textContent = lang === 'de' ? 'Startseite ' : 'Home ';
+}
+</script>
+</body>
+</html>

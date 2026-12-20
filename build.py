@@ -33,6 +33,9 @@ Destek|Support|Hilfe
 Gizlilik|Privacy|Datenschutz
 Dil|Language|Sprache
 Lumi el sallıyor|Lumi waving|Lumi winkt
+Arkadaş daveti|Friend invitation|Freundschaftseinladung
+MitKarte yüklüyse daveti açıp arkadaş ekleyebilirsin. Henüz yüklemediysen arkadaşından beta daveti iste. Kurulumdan sonra aynı bağlantıya dokun.|Open this invitation in MitKarte to add your friend. If you don’t have the app, ask your friend for a beta invite. Tap the original link again after installation.|Öffne die Einladung in MitKarte, um die Person hinzuzufügen. Wenn du die App noch nicht hast, bitte um eine Beta-Einladung. Tippe nach der Installation erneut auf den ursprünglichen Link.
+MitKarte’de aç|Open in MitKarte|In MitKarte öffnen
 """.splitlines()
 ig='https://www.instagram.com/mitkartebitte_deutsch/'
 langs=[('tr','','🇹🇷','Türkçe'),('en','-en','🇬🇧','English'),('de','-de','🇩🇪','Deutsch')]
@@ -50,6 +53,11 @@ for i,(lang,suffix,_,_) in enumerate(langs):
 </head><body>
 <header class="wrap"><nav aria-label="{t[27]}">{nav}</nav><div class="logo"><img src="media/Icon.webp" alt="">MitKarte</div><a class="ig" href="{ig}">Instagram ↗</a></header>
 <main>
+<aside class="invitation wrap" hidden>
+<img src="media/Profile.webp" width="88" alt="">
+<div><small>{t[29]}</small><strong></strong><p>{t[30]}</p></div>
+<a class="cta" id="open">{t[31]} <span aria-hidden="true">↗</span></a>
+</aside>
 <section class="hero wrap">
 <div><div class="eyebrow">{t[1]}</div>
 <h1 lang="de">Mit Karte,<br><em>bitte!<svg viewBox="0 0 310 36" aria-hidden="true"><path d="M6 28Q127 -5 303 18Q163 10 69 32" stroke="currentColor" fill="none" stroke-width="6" stroke-linecap="round"/></svg></em></h1>
@@ -70,6 +78,18 @@ for i,(lang,suffix,_,_) in enumerate(langs):
 <section class="end"><div class="wrap"><img src="media/Profile.webp" alt="{t[28]}" loading="lazy"><div><h2>{t[22]}</h2><p>{t[23]}</p><a class="cta" href="{ig}">{t[24]} <span>↗</span></a></div></div></section>
 </main><footer class="wrap"><span>© MitKarte · RevHill Global Holdings LLC</span><a href="support{suffix}.html">{t[25]}</a><a href="privacy{suffix}.html">{t[26]}</a><a href="mailto:hallo@mitkarte.app">hallo@mitkarte.app</a></footer>
 <script>
+function showInvite() {{
+ const banner = document.querySelector('.invitation');
+ const handle = /^#invite[/]([a-z0-9_]{{3,24}})$/.exec(location.hash)?.[1];
+ banner.hidden = !handle;
+ banner.querySelector('strong').textContent = handle ? '@' + handle : '';
+ const open = banner.querySelector('#open');
+ if (handle) open.href = 'mitkarte://friend/' + handle;
+ else open.removeAttribute('href');
+ document.querySelectorAll('nav a').forEach(link => link.hash = handle ? location.hash : '');
+}}
+showInvite();
+addEventListener('hashchange', showInvite);
 const buttons=document.querySelectorAll('.answers button');
 buttons.forEach((b,i)=>b.onclick=()=>{{
  buttons.forEach(x=>delete x.dataset.state);

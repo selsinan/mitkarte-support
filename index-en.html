@@ -7,6 +7,11 @@
 </head><body>
 <header class="wrap"><nav aria-label="Language"><a href="index.html" hreflang="tr" lang="tr" title="Türkçe" aria-label="Türkçe">🇹🇷</a><a href="index-en.html" hreflang="en" lang="en" title="English" aria-label="English" aria-current="page">🇬🇧</a><a href="index-de.html" hreflang="de" lang="de" title="Deutsch" aria-label="Deutsch">🇩🇪</a></nav><div class="logo"><img src="media/Icon.webp" alt="">MitKarte</div><a class="ig" href="https://www.instagram.com/mitkartebitte_deutsch/">Instagram ↗</a></header>
 <main>
+<aside class="invitation wrap" hidden>
+<img src="media/Profile.webp" width="88" alt="">
+<div><small>Friend invitation</small><strong></strong><p>Open this invitation in MitKarte to add your friend. If you don’t have the app, ask your friend for a beta invite. Tap the original link again after installation.</p></div>
+<a class="cta" id="open">Open in MitKarte <span aria-hidden="true">↗</span></a>
+</aside>
 <section class="hero wrap">
 <div><div class="eyebrow">German for everyday life.</div>
 <h1 lang="de">Mit Karte,<br><em>bitte!<svg viewBox="0 0 310 36" aria-hidden="true"><path d="M6 28Q127 -5 303 18Q163 10 69 32" stroke="currentColor" fill="none" stroke-width="6" stroke-linecap="round"/></svg></em></h1>
@@ -27,6 +32,18 @@
 <section class="end"><div class="wrap"><img src="media/Profile.webp" alt="Lumi waving" loading="lazy"><div><h2>Meet Lumi.</h2><p>MitKarte is in closed beta on iPhone. Follow along on Instagram for short German lessons and news.</p><a class="cta" href="https://www.instagram.com/mitkartebitte_deutsch/">Follow on Instagram <span>↗</span></a></div></div></section>
 </main><footer class="wrap"><span>© MitKarte · RevHill Global Holdings LLC</span><a href="support-en.html">Support</a><a href="privacy-en.html">Privacy</a><a href="mailto:hallo@mitkarte.app">hallo@mitkarte.app</a></footer>
 <script>
+function showInvite() {
+ const banner = document.querySelector('.invitation');
+ const handle = /^#invite[/]([a-z0-9_]{3,24})$/.exec(location.hash)?.[1];
+ banner.hidden = !handle;
+ banner.querySelector('strong').textContent = handle ? '@' + handle : '';
+ const open = banner.querySelector('#open');
+ if (handle) open.href = 'mitkarte://friend/' + handle;
+ else open.removeAttribute('href');
+ document.querySelectorAll('nav a').forEach(link => link.hash = handle ? location.hash : '');
+}
+showInvite();
+addEventListener('hashchange', showInvite);
 const buttons=document.querySelectorAll('.answers button');
 buttons.forEach((b,i)=>b.onclick=()=>{
  buttons.forEach(x=>delete x.dataset.state);
