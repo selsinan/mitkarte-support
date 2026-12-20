@@ -1,0 +1,49 @@
+/* Extends the public home page. The invite retains its standalone styles. */
+.back {display:flex;align-items:center;gap:.45em}
+.back span {font-size:1.55em}
+.welcome {display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:8%;padding:clamp(54px,5.3vw,86px) 0}
+.welcome h1 {font-size:clamp(60px,6.6vw,94px);margin:20px 0 34px}
+.welcome em {white-space:nowrap}
+.welcome p {max-width:51ch;font-size:clamp(17px,1.35vw,21px)}
+.welcome small {display:block;margin-top:22px;letter-spacing:0}
+.welcome .photo {width:min(87%,368px);justify-self:center}
+.welcome .photo img {aspect-ratio:1/1;object-position:center}
+.guide {display:grid;grid-template-columns:1fr 2fr;gap:7%;border-top:2px solid;padding:59px 0 82px;align-items:start}
+.guide aside>h2 {font-size:clamp(32px,3.8vw,56px);line-height:1.02;margin:0 0 24px;color:var(--blue)}
+.guide aside a {font-weight:700}
+.guide aside a:hover,.contact-band a:hover {text-decoration:underline}
+.guide article {border-top:1px solid #17285245;padding:30px 0;scroll-margin-top:16px}
+.guide article:first-child {padding-top:0;border-top:none}
+.guide article h2 {margin:0 0 15px;font-size:clamp(26px,2.4vw,36px);line-height:1.12}
+.guide article p,.faq p {line-height:1.65;max-width:65ch}
+.contents {position:sticky;top:24px}
+.contents a {display:block;font-size:16px;padding:8px 0}
+.guide .contents h2 {font-size:30px;margin-bottom:12px}
+.faq summary {display:flex;justify-content:space-between;align-items:center;line-height:1.35;gap:18px}
+.faq summary:after {font-size:1.35em;line-height:1}
+.faq details:first-child {border-top:0;padding-top:0}
+.faq details[open] summary {color:var(--blue)}
+.contact-band {background:var(--mint)}
+.contact-band .wrap {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:45px 0;gap:16px}
+.contact-band h2 {font-size:clamp(34px,4vw,56px);margin:0}
+.contact-band a {font-size:clamp(18px,2.8vw,32px);font-weight:800;letter-spacing:-.03em;color:var(--blue)}
+@media(max-width:800px){
+ .welcome,.guide {grid-template-columns:1fr;gap:36px}
+ .welcome {padding:40px 0 54px}
+ .welcome .photo {width:min(68%,290px);border-width:9px}
+ .welcome h1 {font-size:clamp(41px,11.9vw,76px)}
+ .welcome .photo:before {height:29px;top:-21px}
+ .contents {position:static}
+ .guide {padding:36px 0 50px}
+ .guide aside>h2 {margin-bottom:12px}
+ .guide article p,.faq p {font-size:17px}
+ .faq summary {font-size:19px}
+ .contact-band .wrap {padding:32px 0}
+}
+@media(max-width:480px){
+ header.wrap {grid-template-columns:1fr auto}
+ header .back {grid-column:1/-1;justify-self:start!important;margin-top:9px}
+ .welcome {padding-top:30px}
+ .welcome h1 {margin:16px 0 24px}
+ footer {flex-direction:column}
+}
