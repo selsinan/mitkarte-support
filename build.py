@@ -62,7 +62,7 @@ for i,(lang,suffix,_,_) in enumerate(langs):
 <aside class="invitation wrap" hidden>
 <img src="media/Profile.webp" width="88" alt="">
 <div><small>{t[29]}</small><strong></strong><p>{t[30]}</p></div>
-<a class="cta" id="open">{t[31]} <span aria-hidden="true">↗</span></a>
+<div><a class="cta" id="open">{t[31]} <span aria-hidden="true">↗</span></a><p><a id="legacy">{['Önceki sürümde aç','Open in previous version','In vorheriger Version öffnen'][i]}</a></p></div>
 </aside>
 <section class="hero wrap">
 <div><div class="eyebrow">{t[1]}</div>
@@ -94,7 +94,10 @@ function showInvite() {{
  banner.hidden = !handle;
  banner.querySelector('strong').textContent = handle ? '@' + handle : '';
  const open = banner.querySelector('#open');
- if (handle) open.href = 'mitkarte://friend/' + handle;
+ const legacy = banner.querySelector('#legacy');
+ if (handle) legacy.href = 'mitkarte://friend/' + handle;
+ else legacy.removeAttribute('href');
+ if (handle) open.href = 'com.mitkarte.app://friend/' + handle;
  else open.removeAttribute('href');
  document.querySelectorAll('nav a').forEach(link => link.hash = handle ? location.hash : '');
 }}

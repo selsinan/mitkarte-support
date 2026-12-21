@@ -14,7 +14,7 @@
 <aside class="invitation wrap" hidden>
 <img src="media/Profile.webp" width="88" alt="">
 <div><small>Arkadaş daveti</small><strong></strong><p>MitKarte yüklüyse daveti açıp arkadaş ekleyebilirsin. Henüz yüklemediysen arkadaşından beta daveti iste. Kurulumdan sonra aynı bağlantıya dokun.</p></div>
-<a class="cta" id="open">MitKarte’de aç <span aria-hidden="true">↗</span></a>
+<div><a class="cta" id="open">MitKarte’de aç <span aria-hidden="true">↗</span></a><p><a id="legacy">Önceki sürümde aç</a></p></div>
 </aside>
 <section class="hero wrap">
 <div><div class="eyebrow">Almanca, günlük hayatın içinde.</div>
@@ -46,7 +46,10 @@ function showInvite() {
  banner.hidden = !handle;
  banner.querySelector('strong').textContent = handle ? '@' + handle : '';
  const open = banner.querySelector('#open');
- if (handle) open.href = 'mitkarte://friend/' + handle;
+ const legacy = banner.querySelector('#legacy');
+ if (handle) legacy.href = 'mitkarte://friend/' + handle;
+ else legacy.removeAttribute('href');
+ if (handle) open.href = 'com.mitkarte.app://friend/' + handle;
  else open.removeAttribute('href');
  document.querySelectorAll('nav a').forEach(link => link.hash = handle ? location.hash : '');
 }
