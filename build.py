@@ -38,7 +38,7 @@ MitKarte yüklüyse daveti açıp arkadaş ekleyebilirsin. Henüz yüklemediysen
 MitKarte’de aç|Open in MitKarte|In MitKarte öffnen
 YouTube’da izle|Watch on YouTube|Auf YouTube ansehen
 """.splitlines()
-ig='https://www.instagram.com/mitkartebitte_deutsch/'
+ig='https://www.instagram.com/mitkarte.app/'
 yt='https://www.youtube.com/@MitKarteApp'
 langs=[('tr','','🇹🇷','Türkçe'),('en','-en','🇬🇧','English'),('de','-de','🇩🇪','Deutsch')]
 for i,(lang,suffix,_,_) in enumerate(langs):
