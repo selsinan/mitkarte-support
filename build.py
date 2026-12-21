@@ -4,21 +4,21 @@ from html import escape
 import os
 
 os.chdir(Path(__file__).resolve().parent)
-copy = """Lumi ile Almanca öğren|Learn German with Lumi|Deutsch lernen mit Lumi
+copy = """Kartigel ile Almanca öğren|Learn German with Kartigel|Deutsch lernen mit Kartigel
 Almanca, günlük hayatın içinde.|German for everyday life.|Deutsch für den Alltag.
 Fırındasın. Kasadaki görevli sana bakıyor. Kartla ödemek istediğini Almanca nasıl söylersin?|You’re at the bakery. The cashier looks up. How do you ask to pay by card in German?|Du stehst beim Bäcker an der Kasse. Wie sagst du, dass du mit Karte zahlen möchtest?
 Bir deyim dene|Try an idiom|Redewendung üben
 Kartla lütfen.|By card, please.|Ich möchte mit Karte bezahlen.
-Lumi fırında kartla ödeme yapıyor|Lumi paying by card at the bakery|Lumi bezahlt in der Bäckerei mit Karte
+Kartigel fırında kartla ödeme yapıyor|Kartigel paying by card at the bakery|Kartigel bezahlt in der Bäckerei mit Karte
 Fırın|Bakery|Bäckerei
-Lumi yağmurda şemsiyesini tutuyor|Lumi holding an umbrella in the rain|Lumi mit einem Schirm im Regen
+Kartigel yağmurda şemsiyesini tutuyor|Kartigel holding an umbrella in the rain|Kartigel mit einem Schirm im Regen
 DEYİMLER|IDIOMS|REDEWENDUNGEN
-Lumi arkadaşına ev taşırken yardım sözü verdi ama gelmedi. Arkadaşı ne demek istiyor?|Lumi promised to help a friend move but never showed up. What does the friend mean?|Lumi hat versprochen, beim Umzug zu helfen. Dann kommt er nicht. Was meint sein Freund?
+Kartigel arkadaşına ev taşırken yardım sözü verdi ama gelmedi. Arkadaşı ne demek istiyor?|Kartigel promised to help a friend move but never showed up. What does the friend mean?|Kartigel hat versprochen, beim Umzug zu helfen. Dann kommt er nicht. Was meint sein Freund?
 Beni yağmura çağırdın.|You invited me out in the rain.|Du hast mich in den Regen eingeladen.
 Beni yüzüstü bıraktın.|You let me down.|Du hast mich im Stich gelassen.
 Bana şemsiyeni verdin.|You lent me your umbrella.|Du hast mir deinen Schirm geliehen.
 Doğru! Birini zor anında yalnız bırakmak için bu deyimi kullanırsın.|Exactly! Use this expression when someone leaves you without help when you need it.|Genau! Das sagt man, wenn jemand in einer schwierigen Situation nicht hilft.
-Lumi yardım sözü vermişti. Arkadaşı şimdi tek başına. Bir daha dene.|Lumi promised to help. Now the friend is on their own. Try again.|Lumi wollte helfen. Jetzt ist sein Freund allein. Versuch es noch einmal.
+Kartigel yardım sözü vermişti. Arkadaşı şimdi tek başına. Bir daha dene.|Kartigel promised to help. Now the friend is on their own. Try again.|Kartigel wollte helfen. Jetzt ist sein Freund allein. Versuch es noch einmal.
 Bugün ne çalışalım?|What shall we practise today?|Was üben wir heute?
 Kendi kelime kartların|Your own flashcards|Deine eigenen Lernkarten
 Defterinden bir kalıp seç. Kendi örneğini yaz, telaffuzunu dinle ve tekrar listene ekle.|Pick a phrase from your notebook. Add an example, listen to the pronunciation and review it later.|Wähle einen Ausdruck aus deinem Heft. Ergänze ein Beispiel, hör dir die Aussprache an und wiederhole die Karte später.
@@ -26,13 +26,13 @@ Defterinden bir kalıp seç. Kendi örneğini yaz, telaffuzunu dinle ve tekrar l
 A1’den C2’ye 80 konuyu örneklerle çalış. On sorudan altısını doğru yanıtlayınca tamamlanma işaretini kazanırsın.|Explore 80 topics from A1 to C2. Answer six out of ten questions correctly to earn a check mark.|Übe 80 Themen von A1 bis C2. Für sechs richtige Antworten von zehn bekommst du ein Häkchen.
 Sınav provası|Exam practice|Prüfungstraining
 Bir bölümü seç veya süreli denemeye gir. Konuşma dökümünü düzelt ve örnek yanıtlarla karşılaştır. Açık yanıtların puanı tahminidir.|Choose one section or take a timed mock exam. Correct your transcript and compare it with sample answers. Open responses receive estimated scores.|Übe einen Teil oder absolviere eine Prüfung auf Zeit. Korrigiere dein Transkript und vergleiche es mit Beispielantworten. Offene Antworten werden geschätzt.
-Lumi’yle tanış.|Meet Lumi.|Lerne Lumi kennen.
+Kartigel’le tanış.|Meet Kartigel.|Lerne Kartigel kennen.
 MitKarte şu anda iPhone’da kapalı beta aşamasında. Kısa Almanca diyaloglar için YouTube’da, yeni dersler ve haberler için Instagram’da buluşalım.|MitKarte is in closed beta on iPhone. Watch short German conversations on YouTube and follow us on Instagram for lessons and news.|MitKarte ist in der geschlossenen Betaphase für das iPhone. Auf YouTube findest du kurze Dialoge auf Deutsch, auf Instagram neue Lektionen und Neuigkeiten.
 Instagram’da takip et|Follow on Instagram|Auf Instagram folgen
 Destek|Support|Hilfe
 Gizlilik|Privacy|Datenschutz
 Dil|Language|Sprache
-Lumi el sallıyor|Lumi waving|Lumi winkt
+Kartigel el sallıyor|Kartigel waving|Kartigel winkt
 Arkadaş daveti|Friend invitation|Freundschaftseinladung
 MitKarte yüklüyse daveti açıp arkadaş ekleyebilirsin. Henüz yüklemediysen arkadaşından beta daveti iste. Kurulumdan sonra aynı bağlantıya dokun.|Open this invitation in MitKarte to add your friend. If you don’t have the app, ask your friend for a beta invite. Tap the original link again after installation.|Öffne die Einladung in MitKarte, um die Person hinzuzufügen. Wenn du die App noch nicht hast, bitte um eine Beta-Einladung. Tippe nach der Installation erneut auf den ursprünglichen Link.
 MitKarte’de aç|Open in MitKarte|In MitKarte öffnen
@@ -73,7 +73,7 @@ for i,(lang,suffix,_,_) in enumerate(langs):
 <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
 <path fill="#ffe763" d="M60 0 70 9 83 5 89 17 103 18 104 32 116 38 111 51 120 60 111 70 116 83 104 89 102 103 89 104 83 116 70 111 60 120 50 111 37 116 31 104 17 102 16 89 4 83 9 70 0 60 9 50 4 37 16 31 17 17 31 16 37 4 50 9Z"/>
 <circle cx="60" cy="60" r="44" stroke="#172852" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
-<g text-anchor="middle" fill="#172852" font-weight="900"><text x="60" y="46" font-size="12">HALLO!</text><text x="60" y="72" font-size="23">Lumi</text><text x="60" y="89" font-size="12">★</text></g></svg>
+<g text-anchor="middle" fill="#172852" font-weight="900"><text x="60" y="46" font-size="12">HALLO!</text><text x="60" y="72" font-size="17">Kartigel</text><text x="60" y="89" font-size="12">★</text></g></svg>
 <figcaption><span class="caption">01 / {t[6]}</span><span>{t[4]}</span></figcaption></figure>
 </section>
 <section class="blue" id="lumi"><div class="wrap quiz">
