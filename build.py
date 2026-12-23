@@ -52,6 +52,7 @@ for i,(lang,suffix,_,_) in enumerate(langs):
 <title>MitKarte · {t[0]}</title><meta name="description" content="{t[1]} {t[17]}">
 <meta property="og:image" content="https://mitkarte.app/media/Cover.webp">
 <link rel="icon" href="media/Icon.webp"><link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="measurement.css"><script defer src="measurement.js"></script>
 </head><body>
 <header class="wrap"><nav aria-label="{t[27]}">{nav}</nav><div class="logo"><img src="media/Icon.webp" alt="">MitKarte</div>
 <div class="social">
