@@ -8,7 +8,7 @@ copy = """Kartigel ile Almanca öğren|Learn German with Kartigel|Deutsch lernen
 Almanca, günlük hayatın içinde.|German for everyday life.|Deutsch für den Alltag.
 Fırındasın. Kasadaki görevli sana bakıyor. Kartla ödemek istediğini Almanca nasıl söylersin?|You’re at the bakery. The cashier looks up. How do you ask to pay by card in German?|Du stehst beim Bäcker an der Kasse. Wie sagst du, dass du mit Karte zahlen möchtest?
 Bir deyim dene|Try an idiom|Redewendung üben
-Kartla lütfen.|By card, please.|Ich möchte mit Karte bezahlen.
+Kartla, lütfen!|By card, please.|Mit Karte, bitte!
 Kartigel fırında kartla ödeme yapıyor|Kartigel paying by card at the bakery|Kartigel bezahlt in der Bäckerei mit Karte
 Fırın|Bakery|Bäckerei
 Kartigel yağmurda şemsiyesini tutuyor|Kartigel holding an umbrella in the rain|Kartigel mit einem Schirm im Regen
@@ -41,73 +41,141 @@ YouTube’da izle|Watch on YouTube|Auf YouTube ansehen
 ig='https://www.instagram.com/mitkarte.app/'
 yt='https://www.youtube.com/@MitKarteApp'
 langs=[('tr','','🇹🇷','Türkçe'),('en','-en','🇬🇧','English'),('de','-de','🇩🇪','Deutsch')]
-for i,(lang,suffix,_,_) in enumerate(langs):
+
+# One key and three translations per row, in the same order as langs.
+phrases = """cards|Kelime kartları|Flashcards|Wortkarten
+idioms|Deyimler|Idioms|Redewendungen
+notes|Defter tara|Scan notes|Heft scannen
+exam|Sınav provası|Exam practice|Prüfungstraining
+us|Hikâyemiz|Our story|Unsere Geschichte
+hero|Günlük hayatta Almanca|Everyday German|Deutsch im Alltag
+lead|Fırındasın. Kasiyer nasıl ödemek istediğini soruyor. Kartigel’le dinle, sonra sen söyle.|You’re at the bakery. The cashier asks how you’d like to pay. Listen with Kartigel, then say it yourself.|Du stehst beim Bäcker. Wie möchtest du bezahlen? Hör mit Kartigel zu und sprich die Antwort nach.
+hear|Diyaloğu dinle|Play dialogue|Dialog anhören
+stop|Durdur|Stop|Stopp
+try|Kartları dene|Try the cards|Karten testen
+bakery|Fırında|At the bakery|Beim Bäcker
+phone|iPhone için|For iPhone|Fürs iPhone
+level|Seviye|Level|Niveau
+play|Almanca dinle|Listen in German|Auf Deutsch anhören
+fail|Ses çalınamadı. Tekrar dene.|Audio unavailable. Try again.|Ton nicht verfügbar. Versuch es noch einmal.
+deck|Fırından üç kelime|Three words from the bakery|Drei Wörter aus der Bäckerei
+turn|Kartı çevir|Flip the card|Karte umdrehen
+back|Almancasını gör|Show German|Deutsch anzeigen
+see|Anlamını tahmin et, kartı çevir ve telaffuzunu dinle.|Guess the meaning, flip the card and listen to the word.|Rate die Bedeutung, dreh die Karte um und hör dir das Wort an.
+roll|küçük ekmek|bread roll|kleines Brot
+coffee|kahve|coffee|heißes Getränk aus Kaffeebohnen
+card|banka kartı|payment card|Karte zum Bezahlen
+rollEg|Bir tane taze ekmek alayım.|I’ll take a fresh bread roll.|ein frisches Brötchen
+coffeeEg|Bir fincan kahve, lütfen!|A cup of coffee, please!|eine Tasse Kaffee
+cardEg|Kartla ödüyorum.|I’m paying by card.|mit der Karte zahlen
+quiz|Kartigel taşınırken arkadaşı yardıma gelecekti. Bütün kolileri tek başına taşıyan Kartigel şimdi ona ne diyor?|A friend promised to help Kartigel move. Kartigel carried every box alone. What is he telling his friend?|Ein Freund wollte Kartigel beim Umzug helfen. Kartigel musste alle Kisten allein tragen. Was meint er mit diesem Satz?
+hint|İpucu: Arkadaşı sözünü tutmadı. Bir daha dene.|Hint: The friend broke a promise. Try again.|Tipp: Sein Freund hat sein Versprechen nicht gehalten. Versuch es noch einmal.
+yes|Bildin! Birini zor anında yalnız bırakmak demek.|Exactly! It means leaving someone without help when they need it.|Genau! Es bedeutet, jemanden in einer schwierigen Situation allein zu lassen.
+again|Tekrar dene|Try again|Noch einmal
+scanTitle|Defterinden bir kart çıkar.|From a notebook to a flashcard.|Vom Heft zur Lernkarte.
+scanBody|MitKarte’de sayfayı fotoğrafla, kelimeyi seç ve anlamını kontrol et. Buradaki örnekle nasıl çalıştığını gör.|In MitKarte, photograph a page, pick a word and check its meaning. Try the example here.|Fotografiere in MitKarte eine Seite, wähle ein Wort und prüfe die Bedeutung. Probier hier das Beispiel aus.
+scan|Örneği tara|Scan the example|Beispiel scannen
+saved|Örnek kart hazır|Sample card ready|Beispielkarte bereit
+practiceTitle|Bugün ne çalışalım?|What shall we practise today?|Was üben wir heute?
+read|Okuma|Reading|Lesen
+listen|Dinleme|Listening|Hören
+write|Yazma|Writing|Schreiben
+speak|Konuşma|Speaking|Sprechen
+examText|Tek bir bölümle başla veya süreli bir deneme çöz. Açık uçlu cevapların puanları tahminidir.|Start with one section or take a timed mock exam. Scores for open-ended answers are estimates.|Übe einen Teil oder mach einen Probetest mit Zeitlimit. Bewertungen offener Antworten sind Schätzungen.
+readText|Metni oku, soruları yanıtla ve cevabın ipucunu metinde bul.|Read the passage, answer the questions and find the clues in the text.|Lies den Text, beantworte die Fragen und finde die Hinweise im Text.
+listenText|Bir diyalog dinle. Kaçırdığın cümleyi tekrar oynat veya çalışırken hızı düşür.|Listen to a dialogue. Replay a line you missed or slow it down in practice.|Hör dir einen Dialog an. Wiederhole einzelne Sätze oder reduziere beim Üben das Tempo.
+writeText|Kısa bir e-posta yaz, ardından örnek yanıtla karşılaştır.|Write a short email and compare it with a sample answer.|Schreib eine kurze E-Mail und vergleiche sie mit einer Beispielantwort.
+speakText|Sesli yanıt ver, konuşma dökümünü kontrol et ve örnek kalıpları keşfet.|Answer aloud, review the transcript and explore useful phrases.|Antworte laut, prüfe das Transkript und entdecke passende Redemittel.
+replay|Kutlamayı oynat|Play celebration|Animation abspielen
+story|İlk cümlemiz kasada başladı.|Our first phrase came from the checkout.|Unser erster Satz fiel an der Kasse.
+storyBody|Almanya’da Almanca öğrenirken bazen tek bir cümleye ihtiyacın var. Fırında sıra sana geldiğinde mesela. MitKarte adını o kısacık “Mit Karte, bitte!” anından aldı. Defterindeki kelimeyi bir sonraki alışverişinde rahatça söyleyebilmen için bu uygulamayı yaptık.|Sometimes, learning German in Germany comes down to a single sentence. Like when it’s your turn at the bakery. That little “Mit Karte, bitte!” moment gave MitKarte its name. We built the app to help you use the words in your notebook the next time you shop.|Wer in Deutschland Deutsch lernt, braucht manchmal nur einen einzigen Satz. Zum Beispiel, wenn man beim Bäcker an der Reihe ist. Diesem kleinen „Mit Karte, bitte!“ verdankt MitKarte seinen Namen. Wir wollen, dass du die Wörter aus deinem Heft beim nächsten Einkauf sicher verwenden kannst.
+beta|iPhone için kapalı beta|Closed beta for iPhone|Geschlossene Beta fürs iPhone
+credit|Kartigel görselleri ve Almanca sesler yapay zekâ desteğiyle hazırlandı.|Kartigel illustrations and German audio were created with AI assistance.|Kartigel-Bilder und deutsche Stimmen wurden mit KI-Unterstützung erstellt.
+menu|Menü|Menu|Menü
+""".splitlines()
+labels = {}
+for row in phrases:
+    key, tr, en, de = row.split('|')
+    labels[key] = (tr, en, de)
+
+def svg(path):
+    return f'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">{path}</svg>'
+
+speaker=svg('<path d="M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12"/>')
+arrow=svg('<path d="M12 3v17m-7-7 7 7 7-7"/>')
+revolve=svg('<path d="M20 10a8 8 0 0 0-14-3L4 10m0-6v6h6M4 14a8 8 0 0 0 14 3l2-3m0 6v-6h-6"/>')
+play=svg('<path d="M7 5v14l12-7z" fill="currentColor"/>')
+for i,(lang,suffix,flag,language) in enumerate(langs):
     t=[escape(row.split('|')[i]) for row in copy]
-    nav=''.join(f'<a href="index{s}.html" hreflang="{l}" lang="{l}" title="{n}" aria-label="{n}"'+(' aria-current="page"' if lang==l else '')+f'>{f}</a>' for l,s,f,n in langs)
-    faq=''.join(f'<details{" open" if j==16 else ""}><summary>{t[j]}</summary><p>{t[j+1]}</p></details>' for j in (16,18,20))
-    answers=''.join(f'<button type="button" lang="{lang}"><b>{k}</b> {t[j]}</button>' for j,k in enumerate("ABC",10))
+    u={k:escape(v[i]) for k,v in labels.items()}
+    def audio(key,title):
+        return f'<button type="button" class="sound" data-sound="{key}" aria-label="{u["play"]} · {title}">{speaker}</button>'
+    nav=''.join(f'<a href="index{s}.html" hreflang="{l}" lang="{l}"'+(' aria-current="page"' if lang==l else '')+f'>{f} {n}</a>' for l,s,f,n in langs)
+    links=''.join(f'<a href="#{dest}">{u[key]}</a>' for dest,key in [('cards','cards'),('lumi','idioms'),('notes','notes'),('exam','exam'),('story','us')])
+    answers=''.join(f'<button type="button"><b>{k}</b> {t[j]}</button>' for j,k in enumerate("ABC",10))
+    cards = ''
+    for key,word,example in [('Roll','das Brötchen','Ich nehme ein frisches Brötchen.'),('Coffee','der Kaffee','Eine Tasse Kaffee, bitte!'),('Card','die Karte','Ich zahle mit der Karte.')]:
+        label = key.lower()
+        cards += f"""<article class="card">
+        <button class="flip" aria-pressed="false" aria-label="{u['turn']} · {word}">
+        <span class="front"><img src="media/{key}.webp" width="146" height="146" loading="lazy" alt=""><strong lang="de">{word}</strong></span>
+        <span class="back" hidden><strong>{u[label]}</strong><span lang="de">{example}</span><span>{u[label+'Eg']}</span></span>
+        <span class="turn">{revolve}<span>{u['turn']}</span></span></button>{audio(key,word)}</article>"""
+    choices=''
+    for key,scene in [('read','reading'),('listen','listening'),('write','writing'),('speak','speaking'),('exam','exam')]:
+        choices+=f"""<button data-scene="{scene}" aria-pressed="{str(key=='read').lower()}">{u[key]}</button>
+        <p id="{scene}-info"{'' if key=='read' else ' hidden'}>{u[key+'Text']}</p>"""
     Path(f'index{suffix}.html').write_text(f"""<!doctype html>
 <html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MitKarte · {t[0]}</title><meta name="description" content="{t[1]} {t[17]}">
 <meta property="og:image" content="https://mitkarte.app/media/Cover.webp">
-<link rel="icon" href="media/Icon.webp"><link rel="stylesheet" href="home.css">
+<link rel="icon" href="media/Icon.webp"><link rel="preload" href="media/type/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="v2.css"><script defer src="v2.js"></script>
 <link rel="stylesheet" href="measurement.css"><script defer src="measurement.js"></script>
-</head><body>
-<header class="wrap"><nav aria-label="{t[27]}">{nav}</nav><div class="logo"><img src="media/Icon.webp" alt="">MitKarte</div>
-<div class="social">
-<a href="{ig}" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.7" cy="6.3" r="1.25" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
-<a href="{yt}" aria-label="YouTube"><svg width="24" height="20" viewBox="0 0 24 20" aria-hidden="true"><rect y="1.5" width="24" height="17" rx="5" fill="#e00"/><path d="M10 6.5 16 10 10 13.5Z" fill="white"/></svg><span>YouTube</span></a>
-</div></header>
+</head><body data-stop="{u['stop']}" data-fail="{u['fail']}">
+<header class="wrap"><a class="brand" href="index{suffix}.html"><img src="media/Icon.webp" alt="" width="44" height="44">MitKarte</a>
+<details class="languages"><summary aria-label="{t[27]} · {language}">{flag} {lang.upper()} {svg('<path d="m6 9 6 6 6-6"/>')}</summary><nav>{nav}</nav></details>
+<nav class="mainlinks">{links}</nav>
+<details class="mobile"><summary aria-label="{u['menu']}">{svg('<path d="M3 6h18M3 12h18M3 18h18"/>')}</summary><nav>{links}</nav></details>
+</header>
 <main>
 <aside class="invitation wrap" hidden>
 <img src="media/Profile.webp" width="88" alt="">
 <div><small>{t[29]}</small><strong></strong><p>{t[30]}</p></div>
 <div><a class="cta" id="open">{t[31]} <span aria-hidden="true">↗</span></a><p><a id="legacy">{['Önceki sürümde aç','Open in previous version','In vorheriger Version öffnen'][i]}</a></p></div>
 </aside>
-<section class="hero wrap">
-<div><div class="eyebrow">{t[1]}</div>
-<h1 lang="de">Mit Karte,<br><em>bitte!<svg viewBox="0 0 310 36" aria-hidden="true"><path d="M6 28Q127 -5 303 18Q163 10 69 32" stroke="currentColor" fill="none" stroke-width="6" stroke-linecap="round"/></svg></em></h1>
-<p>{t[2]}</p><a class="cta" href="#lumi">{t[3]} <span>↓</span></a>
-<span class="note">iPhone · A1 → C2</span></div>
-<figure class="photo"><img src="media/Cover.webp" fetchpriority="high" alt="{t[5]}">
-<svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
-<path fill="#ffe763" d="M60 0 70 9 83 5 89 17 103 18 104 32 116 38 111 51 120 60 111 70 116 83 104 89 102 103 89 104 83 116 70 111 60 120 50 111 37 116 31 104 17 102 16 89 4 83 9 70 0 60 9 50 4 37 16 31 17 17 31 16 37 4 50 9Z"/>
-<circle cx="60" cy="60" r="44" stroke="#172852" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
-<g text-anchor="middle" fill="#172852" font-weight="900"><text x="60" y="46" font-size="12">HALLO!</text><text x="60" y="72" font-size="17">Kartigel</text><text x="60" y="89" font-size="12">★</text></g></svg>
-<figcaption><span class="caption">01 / {t[6]}</span><span>{t[4]}</span></figcaption></figure>
+<section class="hero wrap pair">
+<div>
+<small><i></i>{u['hero']}</small>
+<h1 lang="de">Mit Karte,<br><em>bitte!<svg aria-hidden="true" viewBox="0 0 300 30"><path fill="#ffb932" d="M2 23Q108 -8 297 10L283 18Q155 10 5 30Z"/></svg></em></h1>
+<p>{u['lead']}</p>
+<div class="actions"><button class="cta" data-sound="ask pay" aria-label="{u['hear']}">{play}<span>{u['hear']}</span></button><a href="#cards">{u['try']} {arrow}</a></div>
+</div>
+<figure><div class="photo"><img src="media/Cover.webp" fetchpriority="high" alt="{t[5]}"><b lang="de">Wie möchten Sie bezahlen?</b></div>
+<figcaption>{t[4]}</figcaption>
+<svg class="stamp" aria-hidden="true" viewBox="0 0 132 132" fill="none" stroke="currentColor">
+<circle cx="66" cy="66" r="63" stroke-width="3"/><circle cx="66" cy="66" r="57"/><circle cx="66" cy="66" r="36"/>
+<defs><path id="ring" d="M20 66a46 46 0 1 1 92 0"/><path id="lower" d="M14 66a52 52 0 0 0 104 0"/></defs>
+<g fill="currentColor" stroke="none" text-anchor="middle" font-size="13" letter-spacing="3" font-weight="1000"><text><textPath href="#ring" startOffset="50%">MITKARTE</textPath></text><text><textPath href="#lower" startOffset="50%">BÄCKEREI</textPath></text></g>
+<path d="M55 84C83 72 92 46 77 48S22 87 66 84S70 47 54 48S50 73 77 84" stroke-linecap="round" stroke-width="6"/><path d="M14 65h12m80 0h12" stroke-width="4"/></svg></figure>
 </section>
-<section class="blue" id="lumi"><div class="wrap quiz">
-<img src="media/Rain.webp" alt="{t[7]}">
-<div><small>02 / {t[8]}</small><h2 lang="de">Du hast mich im Regen stehen lassen!</h2><p>{t[9]}</p>
-<div class="answers">{answers}</div><p role="status" id="answer"></p></div></div></section>
-<section class="wrap learn"><div><small>03 / MITKARTE</small><h2>{t[15]}</h2></div><div>{faq}</div></section>
-<section class="end"><div class="wrap"><img src="media/Profile.webp" alt="{t[28]}" loading="lazy"><div><h2>{t[22]}</h2><p>{t[23]}</p>
-<div class="social-actions">
-<a class="cta" href="{ig}">{t[24]} <span aria-hidden="true">↗</span></a>
-<a class="cta" href="{yt}">{t[32]} <span aria-hidden="true">↗</span></a>
-</div></div></div></section>
-</main><footer class="wrap"><span>© MitKarte · RevHill Global Holdings LLC</span><a href="support{suffix}.html">{t[25]}</a><a href="privacy{suffix}.html">{t[26]}</a><a href="mailto:hallo@mitkarte.app">hallo@mitkarte.app</a></footer>
-<script>
-function showInvite() {{
- const banner = document.querySelector('.invitation');
- const handle = /^#invite[/]([a-z0-9_]{{3,24}})$/.exec(location.hash)?.[1];
- banner.hidden = !handle;
- banner.querySelector('strong').textContent = handle ? '@' + handle : '';
- const open = banner.querySelector('#open');
- const legacy = banner.querySelector('#legacy');
- if (handle) legacy.href = 'mitkarte://friend/' + handle;
- else legacy.removeAttribute('href');
- if (handle) open.href = 'com.mitkarte.app://friend/' + handle;
- else open.removeAttribute('href');
- document.querySelectorAll('nav a').forEach(link => link.hash = handle ? location.hash : '');
-}}
-showInvite();
-addEventListener('hashchange', showInvite);
-const buttons=document.querySelectorAll('.answers button');
-buttons.forEach((b,i)=>b.onclick=()=>{{
- buttons.forEach(x=>delete x.dataset.state);
- b.dataset.state=i===1?'right':'wrong';
- document.querySelector('#answer').textContent=i===1?"{t[13]}":"{t[14]}";
-}});
-</script></body></html>""", encoding='utf-8')
+<section id="cards"><div class="wrap"><small>{u['cards']} · A1</small><h2>{u['deck']}</h2><p>{u['see']}</p>
+<div class="deck" data-back="{u['back']}" data-front="{u['turn']}">{cards}</div></div></section>
+<section id="lumi"><div class="wrap pair">
+<div class="rain"><img loading="lazy" src="media/Rain.webp" alt="{t[7]}"><span aria-hidden="true">☂</span></div>
+<div><small>{u['idioms']}</small><h2 lang="de">jemanden im Regen stehen lassen {audio('rain','jemanden im Regen stehen lassen')}</h2>
+<p>{u['quiz']}</p><div class="answers">{answers}</div><p id="answer" role="status" data-yes="{u['yes']}" data-hint="{u['hint']}"></p></div></div></section>
+<section class="wrap pair" id="notes"><div><small>{u['notes']}</small><h2>{u['scanTitle']}</h2><p>{u['scanBody']}</p>
+<button class="cta scan" data-reset="{u['again']}" aria-expanded="false">{u['scan']}</button></div>
+<div class="paper"><div lang="de">das Brötchen<br><mark>der Kaffee</mark><br>die Karte</div>
+<article hidden><small>{u['saved']}</small><strong lang="de">der Kaffee {audio('Coffee','der Kaffee')}</strong>{u['coffee']}<p lang="de">Eine Tasse Kaffee, bitte!</p></article></div></section>
+<section id="exam"><div class="wrap pair"><div><small>A1 – C2</small><h2>{u['practiceTitle']}</h2><div class="skills">{choices}</div>
+<details><summary>{t[18]}</summary><p>{t[19]}</p></details></div>
+<div class="stage"><video muted playsinline preload="none" poster="media/practice/reading.webp" aria-hidden="true"></video><button>{revolve} {u['replay']}</button></div></div></section>
+<section id="story" class="wrap"><small>{u['us']}</small><h2>{u['story']}</h2><p>{u['storyBody']}</p>
+<p><strong>{u['beta']}</strong></p><div class="actions"><a class="cta" href="{yt}">{play} {t[32]}</a><a href="{ig}">{t[24]} ↗</a></div></section></main>
+<footer><div class="wrap"><a href="support{suffix}.html">{t[25]}</a><a href="privacy{suffix}.html">{t[26]}</a><a href="mailto:support@mitkarte.app">support@mitkarte.app</a>
+<p>{u['credit']}<br>© 2026 RevHill Global Holdings LLC</p></div></footer>
+<div class="error" role="status"></div>
+</body></html>""",encoding="utf-8")

@@ -3,63 +3,69 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MitKarte · Kartigel ile Almanca öğren</title><meta name="description" content="Almanca, günlük hayatın içinde. Defterinden bir kalıp seç. Kendi örneğini yaz, telaffuzunu dinle ve tekrar listene ekle.">
 <meta property="og:image" content="https://mitkarte.app/media/Cover.webp">
-<link rel="icon" href="media/Icon.webp"><link rel="stylesheet" href="home.css">
+<link rel="icon" href="media/Icon.webp"><link rel="preload" href="media/type/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="v2.css"><script defer src="v2.js"></script>
 <link rel="stylesheet" href="measurement.css"><script defer src="measurement.js"></script>
-</head><body>
-<header class="wrap"><nav aria-label="Dil"><a href="index.html" hreflang="tr" lang="tr" title="Türkçe" aria-label="Türkçe" aria-current="page">🇹🇷</a><a href="index-en.html" hreflang="en" lang="en" title="English" aria-label="English">🇬🇧</a><a href="index-de.html" hreflang="de" lang="de" title="Deutsch" aria-label="Deutsch">🇩🇪</a></nav><div class="logo"><img src="media/Icon.webp" alt="">MitKarte</div>
-<div class="social">
-<a href="https://www.instagram.com/mitkarte.app/" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.7" cy="6.3" r="1.25" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
-<a href="https://www.youtube.com/@MitKarteApp" aria-label="YouTube"><svg width="24" height="20" viewBox="0 0 24 20" aria-hidden="true"><rect y="1.5" width="24" height="17" rx="5" fill="#e00"/><path d="M10 6.5 16 10 10 13.5Z" fill="white"/></svg><span>YouTube</span></a>
-</div></header>
+</head><body data-stop="Durdur" data-fail="Ses çalınamadı. Tekrar dene.">
+<header class="wrap"><a class="brand" href="index.html"><img src="media/Icon.webp" alt="" width="44" height="44">MitKarte</a>
+<details class="languages"><summary aria-label="Dil · Türkçe">🇹🇷 TR <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><nav><a href="index.html" hreflang="tr" lang="tr" aria-current="page">🇹🇷 Türkçe</a><a href="index-en.html" hreflang="en" lang="en">🇬🇧 English</a><a href="index-de.html" hreflang="de" lang="de">🇩🇪 Deutsch</a></nav></details>
+<nav class="mainlinks"><a href="#cards">Kelime kartları</a><a href="#lumi">Deyimler</a><a href="#notes">Defter tara</a><a href="#exam">Sınav provası</a><a href="#story">Hikâyemiz</a></nav>
+<details class="mobile"><summary aria-label="Menü"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav><a href="#cards">Kelime kartları</a><a href="#lumi">Deyimler</a><a href="#notes">Defter tara</a><a href="#exam">Sınav provası</a><a href="#story">Hikâyemiz</a></nav></details>
+</header>
 <main>
 <aside class="invitation wrap" hidden>
 <img src="media/Profile.webp" width="88" alt="">
 <div><small>Arkadaş daveti</small><strong></strong><p>MitKarte yüklüyse daveti açıp arkadaş ekleyebilirsin. Henüz yüklemediysen arkadaşından beta daveti iste. Kurulumdan sonra aynı bağlantıya dokun.</p></div>
 <div><a class="cta" id="open">MitKarte’de aç <span aria-hidden="true">↗</span></a><p><a id="legacy">Önceki sürümde aç</a></p></div>
 </aside>
-<section class="hero wrap">
-<div><div class="eyebrow">Almanca, günlük hayatın içinde.</div>
-<h1 lang="de">Mit Karte,<br><em>bitte!<svg viewBox="0 0 310 36" aria-hidden="true"><path d="M6 28Q127 -5 303 18Q163 10 69 32" stroke="currentColor" fill="none" stroke-width="6" stroke-linecap="round"/></svg></em></h1>
-<p>Fırındasın. Kasadaki görevli sana bakıyor. Kartla ödemek istediğini Almanca nasıl söylersin?</p><a class="cta" href="#lumi">Bir deyim dene <span>↓</span></a>
-<span class="note">iPhone · A1 → C2</span></div>
-<figure class="photo"><img src="media/Cover.webp" fetchpriority="high" alt="Kartigel fırında kartla ödeme yapıyor">
-<svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
-<path fill="#ffe763" d="M60 0 70 9 83 5 89 17 103 18 104 32 116 38 111 51 120 60 111 70 116 83 104 89 102 103 89 104 83 116 70 111 60 120 50 111 37 116 31 104 17 102 16 89 4 83 9 70 0 60 9 50 4 37 16 31 17 17 31 16 37 4 50 9Z"/>
-<circle cx="60" cy="60" r="44" stroke="#172852" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
-<g text-anchor="middle" fill="#172852" font-weight="900"><text x="60" y="46" font-size="12">HALLO!</text><text x="60" y="72" font-size="17">Kartigel</text><text x="60" y="89" font-size="12">★</text></g></svg>
-<figcaption><span class="caption">01 / Fırın</span><span>Kartla lütfen.</span></figcaption></figure>
+<section class="hero wrap pair">
+<div>
+<small><i></i>Günlük hayatta Almanca</small>
+<h1 lang="de">Mit Karte,<br><em>bitte!<svg aria-hidden="true" viewBox="0 0 300 30"><path fill="#ffb932" d="M2 23Q108 -8 297 10L283 18Q155 10 5 30Z"/></svg></em></h1>
+<p>Fırındasın. Kasiyer nasıl ödemek istediğini soruyor. Kartigel’le dinle, sonra sen söyle.</p>
+<div class="actions"><button class="cta" data-sound="ask pay" aria-label="Diyaloğu dinle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v14l12-7z" fill="currentColor"/></svg><span>Diyaloğu dinle</span></button><a href="#cards">Kartları dene <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
+</div>
+<figure><div class="photo"><img src="media/Cover.webp" fetchpriority="high" alt="Kartigel fırında kartla ödeme yapıyor"><b lang="de">Wie möchten Sie bezahlen?</b></div>
+<figcaption>Kartla, lütfen!</figcaption>
+<svg class="stamp" aria-hidden="true" viewBox="0 0 132 132" fill="none" stroke="currentColor">
+<circle cx="66" cy="66" r="63" stroke-width="3"/><circle cx="66" cy="66" r="57"/><circle cx="66" cy="66" r="36"/>
+<defs><path id="ring" d="M20 66a46 46 0 1 1 92 0"/><path id="lower" d="M14 66a52 52 0 0 0 104 0"/></defs>
+<g fill="currentColor" stroke="none" text-anchor="middle" font-size="13" letter-spacing="3" font-weight="1000"><text><textPath href="#ring" startOffset="50%">MITKARTE</textPath></text><text><textPath href="#lower" startOffset="50%">BÄCKEREI</textPath></text></g>
+<path d="M55 84C83 72 92 46 77 48S22 87 66 84S70 47 54 48S50 73 77 84" stroke-linecap="round" stroke-width="6"/><path d="M14 65h12m80 0h12" stroke-width="4"/></svg></figure>
 </section>
-<section class="blue" id="lumi"><div class="wrap quiz">
-<img src="media/Rain.webp" alt="Kartigel yağmurda şemsiyesini tutuyor">
-<div><small>02 / DEYİMLER</small><h2 lang="de">Du hast mich im Regen stehen lassen!</h2><p>Kartigel arkadaşına ev taşırken yardım sözü verdi ama gelmedi. Arkadaşı ne demek istiyor?</p>
-<div class="answers"><button type="button" lang="tr"><b>A</b> Beni yağmura çağırdın.</button><button type="button" lang="tr"><b>B</b> Beni yüzüstü bıraktın.</button><button type="button" lang="tr"><b>C</b> Bana şemsiyeni verdin.</button></div><p role="status" id="answer"></p></div></div></section>
-<section class="wrap learn"><div><small>03 / MITKARTE</small><h2>Bugün ne çalışalım?</h2></div><div><details open><summary>Kendi kelime kartların</summary><p>Defterinden bir kalıp seç. Kendi örneğini yaz, telaffuzunu dinle ve tekrar listene ekle.</p></details><details><summary>Örneklerle gramer</summary><p>A1’den C2’ye 80 konuyu örneklerle çalış. On sorudan altısını doğru yanıtlayınca tamamlanma işaretini kazanırsın.</p></details><details><summary>Sınav provası</summary><p>Bir bölümü seç veya süreli denemeye gir. Konuşma dökümünü düzelt ve örnek yanıtlarla karşılaştır. Açık yanıtların puanı tahminidir.</p></details></div></section>
-<section class="end"><div class="wrap"><img src="media/Profile.webp" alt="Kartigel el sallıyor" loading="lazy"><div><h2>Kartigel’le tanış.</h2><p>MitKarte şu anda iPhone’da kapalı beta aşamasında. Kısa Almanca diyaloglar için YouTube’da, yeni dersler ve haberler için Instagram’da buluşalım.</p>
-<div class="social-actions">
-<a class="cta" href="https://www.instagram.com/mitkarte.app/">Instagram’da takip et <span aria-hidden="true">↗</span></a>
-<a class="cta" href="https://www.youtube.com/@MitKarteApp">YouTube’da izle <span aria-hidden="true">↗</span></a>
-</div></div></div></section>
-</main><footer class="wrap"><span>© MitKarte · RevHill Global Holdings LLC</span><a href="support.html">Destek</a><a href="privacy.html">Gizlilik</a><a href="mailto:hallo@mitkarte.app">hallo@mitkarte.app</a></footer>
-<script>
-function showInvite() {
- const banner = document.querySelector('.invitation');
- const handle = /^#invite[/]([a-z0-9_]{3,24})$/.exec(location.hash)?.[1];
- banner.hidden = !handle;
- banner.querySelector('strong').textContent = handle ? '@' + handle : '';
- const open = banner.querySelector('#open');
- const legacy = banner.querySelector('#legacy');
- if (handle) legacy.href = 'mitkarte://friend/' + handle;
- else legacy.removeAttribute('href');
- if (handle) open.href = 'com.mitkarte.app://friend/' + handle;
- else open.removeAttribute('href');
- document.querySelectorAll('nav a').forEach(link => link.hash = handle ? location.hash : '');
-}
-showInvite();
-addEventListener('hashchange', showInvite);
-const buttons=document.querySelectorAll('.answers button');
-buttons.forEach((b,i)=>b.onclick=()=>{
- buttons.forEach(x=>delete x.dataset.state);
- b.dataset.state=i===1?'right':'wrong';
- document.querySelector('#answer').textContent=i===1?"Doğru! Birini zor anında yalnız bırakmak için bu deyimi kullanırsın.":"Kartigel yardım sözü vermişti. Arkadaşı şimdi tek başına. Bir daha dene.";
-});
-</script></body></html>
+<section id="cards"><div class="wrap"><small>Kelime kartları · A1</small><h2>Fırından üç kelime</h2><p>Anlamını tahmin et, kartı çevir ve telaffuzunu dinle.</p>
+<div class="deck" data-back="Almancasını gör" data-front="Kartı çevir"><article class="card">
+        <button class="flip" aria-pressed="false" aria-label="Kartı çevir · das Brötchen">
+        <span class="front"><img src="media/Roll.webp" width="146" height="146" loading="lazy" alt=""><strong lang="de">das Brötchen</strong></span>
+        <span class="back" hidden><strong>küçük ekmek</strong><span lang="de">Ich nehme ein frisches Brötchen.</span><span>Bir tane taze ekmek alayım.</span></span>
+        <span class="turn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 0 0-14-3L4 10m0-6v6h6M4 14a8 8 0 0 0 14 3l2-3m0 6v-6h-6"/></svg><span>Kartı çevir</span></span></button><button type="button" class="sound" data-sound="Roll" aria-label="Almanca dinle · das Brötchen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12"/></svg></button></article><article class="card">
+        <button class="flip" aria-pressed="false" aria-label="Kartı çevir · der Kaffee">
+        <span class="front"><img src="media/Coffee.webp" width="146" height="146" loading="lazy" alt=""><strong lang="de">der Kaffee</strong></span>
+        <span class="back" hidden><strong>kahve</strong><span lang="de">Eine Tasse Kaffee, bitte!</span><span>Bir fincan kahve, lütfen!</span></span>
+        <span class="turn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 0 0-14-3L4 10m0-6v6h6M4 14a8 8 0 0 0 14 3l2-3m0 6v-6h-6"/></svg><span>Kartı çevir</span></span></button><button type="button" class="sound" data-sound="Coffee" aria-label="Almanca dinle · der Kaffee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12"/></svg></button></article><article class="card">
+        <button class="flip" aria-pressed="false" aria-label="Kartı çevir · die Karte">
+        <span class="front"><img src="media/Card.webp" width="146" height="146" loading="lazy" alt=""><strong lang="de">die Karte</strong></span>
+        <span class="back" hidden><strong>banka kartı</strong><span lang="de">Ich zahle mit der Karte.</span><span>Kartla ödüyorum.</span></span>
+        <span class="turn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 0 0-14-3L4 10m0-6v6h6M4 14a8 8 0 0 0 14 3l2-3m0 6v-6h-6"/></svg><span>Kartı çevir</span></span></button><button type="button" class="sound" data-sound="Card" aria-label="Almanca dinle · die Karte"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12"/></svg></button></article></div></div></section>
+<section id="lumi"><div class="wrap pair">
+<div class="rain"><img loading="lazy" src="media/Rain.webp" alt="Kartigel yağmurda şemsiyesini tutuyor"><span aria-hidden="true">☂</span></div>
+<div><small>Deyimler</small><h2 lang="de">jemanden im Regen stehen lassen <button type="button" class="sound" data-sound="rain" aria-label="Almanca dinle · jemanden im Regen stehen lassen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12"/></svg></button></h2>
+<p>Kartigel taşınırken arkadaşı yardıma gelecekti. Bütün kolileri tek başına taşıyan Kartigel şimdi ona ne diyor?</p><div class="answers"><button type="button"><b>A</b> Beni yağmura çağırdın.</button><button type="button"><b>B</b> Beni yüzüstü bıraktın.</button><button type="button"><b>C</b> Bana şemsiyeni verdin.</button></div><p id="answer" role="status" data-yes="Bildin! Birini zor anında yalnız bırakmak demek." data-hint="İpucu: Arkadaşı sözünü tutmadı. Bir daha dene."></p></div></div></section>
+<section class="wrap pair" id="notes"><div><small>Defter tara</small><h2>Defterinden bir kart çıkar.</h2><p>MitKarte’de sayfayı fotoğrafla, kelimeyi seç ve anlamını kontrol et. Buradaki örnekle nasıl çalıştığını gör.</p>
+<button class="cta scan" data-reset="Tekrar dene" aria-expanded="false">Örneği tara</button></div>
+<div class="paper"><div lang="de">das Brötchen<br><mark>der Kaffee</mark><br>die Karte</div>
+<article hidden><small>Örnek kart hazır</small><strong lang="de">der Kaffee <button type="button" class="sound" data-sound="Coffee" aria-label="Almanca dinle · der Kaffee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12"/></svg></button></strong>kahve<p lang="de">Eine Tasse Kaffee, bitte!</p></article></div></section>
+<section id="exam"><div class="wrap pair"><div><small>A1 – C2</small><h2>Bugün ne çalışalım?</h2><div class="skills"><button data-scene="reading" aria-pressed="true">Okuma</button>
+        <p id="reading-info">Metni oku, soruları yanıtla ve cevabın ipucunu metinde bul.</p><button data-scene="listening" aria-pressed="false">Dinleme</button>
+        <p id="listening-info" hidden>Bir diyalog dinle. Kaçırdığın cümleyi tekrar oynat veya çalışırken hızı düşür.</p><button data-scene="writing" aria-pressed="false">Yazma</button>
+        <p id="writing-info" hidden>Kısa bir e-posta yaz, ardından örnek yanıtla karşılaştır.</p><button data-scene="speaking" aria-pressed="false">Konuşma</button>
+        <p id="speaking-info" hidden>Sesli yanıt ver, konuşma dökümünü kontrol et ve örnek kalıpları keşfet.</p><button data-scene="exam" aria-pressed="false">Sınav provası</button>
+        <p id="exam-info" hidden>Tek bir bölümle başla veya süreli bir deneme çöz. Açık uçlu cevapların puanları tahminidir.</p></div>
+<details><summary>Örneklerle gramer</summary><p>A1’den C2’ye 80 konuyu örneklerle çalış. On sorudan altısını doğru yanıtlayınca tamamlanma işaretini kazanırsın.</p></details></div>
+<div class="stage"><video muted playsinline preload="none" poster="media/practice/reading.webp" aria-hidden="true"></video><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 0 0-14-3L4 10m0-6v6h6M4 14a8 8 0 0 0 14 3l2-3m0 6v-6h-6"/></svg> Kutlamayı oynat</button></div></div></section>
+<section id="story" class="wrap"><small>Hikâyemiz</small><h2>İlk cümlemiz kasada başladı.</h2><p>Almanya’da Almanca öğrenirken bazen tek bir cümleye ihtiyacın var. Fırında sıra sana geldiğinde mesela. MitKarte adını o kısacık “Mit Karte, bitte!” anından aldı. Defterindeki kelimeyi bir sonraki alışverişinde rahatça söyleyebilmen için bu uygulamayı yaptık.</p>
+<p><strong>iPhone için kapalı beta</strong></p><div class="actions"><a class="cta" href="https://www.youtube.com/@MitKarteApp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v14l12-7z" fill="currentColor"/></svg> YouTube’da izle</a><a href="https://www.instagram.com/mitkarte.app/">Instagram’da takip et ↗</a></div></section></main>
+<footer><div class="wrap"><a href="support.html">Destek</a><a href="privacy.html">Gizlilik</a><a href="mailto:support@mitkarte.app">support@mitkarte.app</a>
+<p>Kartigel görselleri ve Almanca sesler yapay zekâ desteğiyle hazırlandı.<br>© 2026 RevHill Global Holdings LLC</p></div></footer>
+<div class="error" role="status"></div>
+</body></html>

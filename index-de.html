@@ -3,63 +3,69 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MitKarte · Deutsch lernen mit Kartigel</title><meta name="description" content="Deutsch für den Alltag. Wähle einen Ausdruck aus deinem Heft. Ergänze ein Beispiel, hör dir die Aussprache an und wiederhole die Karte später.">
 <meta property="og:image" content="https://mitkarte.app/media/Cover.webp">
-<link rel="icon" href="media/Icon.webp"><link rel="stylesheet" href="home.css">
+<link rel="icon" href="media/Icon.webp"><link rel="preload" href="media/type/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="v2.css"><script defer src="v2.js"></script>
 <link rel="stylesheet" href="measurement.css"><script defer src="measurement.js"></script>
-</head><body>
-<header class="wrap"><nav aria-label="Sprache"><a href="index.html" hreflang="tr" lang="tr" title="Türkçe" aria-label="Türkçe">🇹🇷</a><a href="index-en.html" hreflang="en" lang="en" title="English" aria-label="English">🇬🇧</a><a href="index-de.html" hreflang="de" lang="de" title="Deutsch" aria-label="Deutsch" aria-current="page">🇩🇪</a></nav><div class="logo"><img src="media/Icon.webp" alt="">MitKarte</div>
-<div class="social">
-<a href="https://www.instagram.com/mitkarte.app/" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.7" cy="6.3" r="1.25" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
-<a href="https://www.youtube.com/@MitKarteApp" aria-label="YouTube"><svg width="24" height="20" viewBox="0 0 24 20" aria-hidden="true"><rect y="1.5" width="24" height="17" rx="5" fill="#e00"/><path d="M10 6.5 16 10 10 13.5Z" fill="white"/></svg><span>YouTube</span></a>
-</div></header>
+</head><body data-stop="Stopp" data-fail="Ton nicht verfügbar. Versuch es noch einmal.">
+<header class="wrap"><a class="brand" href="index-de.html"><img src="media/Icon.webp" alt="" width="44" height="44">MitKarte</a>
+<details class="languages"><summary aria-label="Sprache · Deutsch">🇩🇪 DE <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><nav><a href="index.html" hreflang="tr" lang="tr">🇹🇷 Türkçe</a><a href="index-en.html" hreflang="en" lang="en">🇬🇧 English</a><a href="index-de.html" hreflang="de" lang="de" aria-current="page">🇩🇪 Deutsch</a></nav></details>
+<nav class="mainlinks"><a href="#cards">Wortkarten</a><a href="#lumi">Redewendungen</a><a href="#notes">Heft scannen</a><a href="#exam">Prüfungstraining</a><a href="#story">Unsere Geschichte</a></nav>
+<details class="mobile"><summary aria-label="Menü"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav><a href="#cards">Wortkarten</a><a href="#lumi">Redewendungen</a><a href="#notes">Heft scannen</a><a href="#exam">Prüfungstraining</a><a href="#story">Unsere Geschichte</a></nav></details>
+</header>
 <main>
 <aside class="invitation wrap" hidden>
 <img src="media/Profile.webp" width="88" alt="">
 <div><small>Freundschaftseinladung</small><strong></strong><p>Öffne die Einladung in MitKarte, um die Person hinzuzufügen. Wenn du die App noch nicht hast, bitte um eine Beta-Einladung. Tippe nach der Installation erneut auf den ursprünglichen Link.</p></div>
 <div><a class="cta" id="open">In MitKarte öffnen <span aria-hidden="true">↗</span></a><p><a id="legacy">In vorheriger Version öffnen</a></p></div>
 </aside>
-<section class="hero wrap">
-<div><div class="eyebrow">Deutsch für den Alltag.</div>
-<h1 lang="de">Mit Karte,<br><em>bitte!<svg viewBox="0 0 310 36" aria-hidden="true"><path d="M6 28Q127 -5 303 18Q163 10 69 32" stroke="currentColor" fill="none" stroke-width="6" stroke-linecap="round"/></svg></em></h1>
-<p>Du stehst beim Bäcker an der Kasse. Wie sagst du, dass du mit Karte zahlen möchtest?</p><a class="cta" href="#lumi">Redewendung üben <span>↓</span></a>
-<span class="note">iPhone · A1 → C2</span></div>
-<figure class="photo"><img src="media/Cover.webp" fetchpriority="high" alt="Kartigel bezahlt in der Bäckerei mit Karte">
-<svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
-<path fill="#ffe763" d="M60 0 70 9 83 5 89 17 103 18 104 32 116 38 111 51 120 60 111 70 116 83 104 89 102 103 89 104 83 116 70 111 60 120 50 111 37 116 31 104 17 102 16 89 4 83 9 70 0 60 9 50 4 37 16 31 17 17 31 16 37 4 50 9Z"/>
-<circle cx="60" cy="60" r="44" stroke="#172852" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
-<g text-anchor="middle" fill="#172852" font-weight="900"><text x="60" y="46" font-size="12">HALLO!</text><text x="60" y="72" font-size="17">Kartigel</text><text x="60" y="89" font-size="12">★</text></g></svg>
-<figcaption><span class="caption">01 / Bäckerei</span><span>Ich möchte mit Karte bezahlen.</span></figcaption></figure>
+<section class="hero wrap pair">
+<div>
+<small><i></i>Deutsch im Alltag</small>
+<h1 lang="de">Mit Karte,<br><em>bitte!<svg aria-hidden="true" viewBox="0 0 300 30"><path fill="#ffb932" d="M2 23Q108 -8 297 10L283 18Q155 10 5 30Z"/></svg></em></h1>
+<p>Du stehst beim Bäcker. Wie möchtest du bezahlen? Hör mit Kartigel zu und sprich die Antwort nach.</p>
+<div class="actions"><button class="cta" data-sound="ask pay" aria-label="Dialog anhören"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v14l12-7z" fill="currentColor"/></svg><span>Dialog anhören</span></button><a href="#cards">Karten testen <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
+</div>
+<figure><div class="photo"><img src="media/Cover.webp" fetchpriority="high" alt="Kartigel bezahlt in der Bäckerei mit Karte"><b lang="de">Wie möchten Sie bezahlen?</b></div>
+<figcaption>Mit Karte, bitte!</figcaption>
+<svg class="stamp" aria-hidden="true" viewBox="0 0 132 132" fill="none" stroke="currentColor">
+<circle cx="66" cy="66" r="63" stroke-width="3"/><circle cx="66" cy="66" r="57"/><circle cx="66" cy="66" r="36"/>
+<defs><path id="ring" d="M20 66a46 46 0 1 1 92 0"/><path id="lower" d="M14 66a52 52 0 0 0 104 0"/></defs>
+<g fill="currentColor" stroke="none" text-anchor="middle" font-size="13" letter-spacing="3" font-weight="1000"><text><textPath href="#ring" startOffset="50%">MITKARTE</textPath></text><text><textPath href="#lower" startOffset="50%">BÄCKEREI</textPath></text></g>
+<path d="M55 84C83 72 92 46 77 48S22 87 66 84S70 47 54 48S50 73 77 84" stroke-linecap="round" stroke-width="6"/><path d="M14 65h12m80 0h12" stroke-width="4"/></svg></figure>
 </section>
-<section class="blue" id="lumi"><div class="wrap quiz">
-<img src="media/Rain.webp" alt="Kartigel mit einem Schirm im Regen">
-<div><small>02 / REDEWENDUNGEN</small><h2 lang="de">Du hast mich im Regen stehen lassen!</h2><p>Kartigel hat versprochen, beim Umzug zu helfen. Dann kommt er nicht. Was meint sein Freund?</p>
-<div class="answers"><button type="button" lang="de"><b>A</b> Du hast mich in den Regen eingeladen.</button><button type="button" lang="de"><b>B</b> Du hast mich im Stich gelassen.</button><button type="button" lang="de"><b>C</b> Du hast mir deinen Schirm geliehen.</button></div><p role="status" id="answer"></p></div></div></section>
-<section class="wrap learn"><div><small>03 / MITKARTE</small><h2>Was üben wir heute?</h2></div><div><details open><summary>Deine eigenen Lernkarten</summary><p>Wähle einen Ausdruck aus deinem Heft. Ergänze ein Beispiel, hör dir die Aussprache an und wiederhole die Karte später.</p></details><details><summary>Grammatik mit Beispielen</summary><p>Übe 80 Themen von A1 bis C2. Für sechs richtige Antworten von zehn bekommst du ein Häkchen.</p></details><details><summary>Prüfungstraining</summary><p>Übe einen Teil oder absolviere eine Prüfung auf Zeit. Korrigiere dein Transkript und vergleiche es mit Beispielantworten. Offene Antworten werden geschätzt.</p></details></div></section>
-<section class="end"><div class="wrap"><img src="media/Profile.webp" alt="Kartigel winkt" loading="lazy"><div><h2>Lerne Kartigel kennen.</h2><p>MitKarte ist in der geschlossenen Betaphase für das iPhone. Auf YouTube findest du kurze Dialoge auf Deutsch, auf Instagram neue Lektionen und Neuigkeiten.</p>
-<div class="social-actions">
-<a class="cta" href="https://www.instagram.com/mitkarte.app/">Auf Instagram folgen <span aria-hidden="true">↗</span></a>
-<a class="cta" href="https://www.youtube.com/@MitKarteApp">Auf YouTube ansehen <span aria-hidden="true">↗</span></a>
-</div></div></div></section>
-</main><footer class="wrap"><span>© MitKarte · RevHill Global Holdings LLC</span><a href="support-de.html">Hilfe</a><a href="privacy-de.html">Datenschutz</a><a href="mailto:hallo@mitkarte.app">hallo@mitkarte.app</a></footer>
-<script>
-function showInvite() {
- const banner = document.querySelector('.invitation');
- const handle = /^#invite[/]([a-z0-9_]{3,24})$/.exec(location.hash)?.[1];
- banner.hidden = !handle;
- banner.querySelector('strong').textContent = handle ? '@' + handle : '';
- const open = banner.querySelector('#open');
- const legacy = banner.querySelector('#legacy');
- if (handle) legacy.href = 'mitkarte://friend/' + handle;
- else legacy.removeAttribute('href');
- if (handle) open.href = 'com.mitkarte.app://friend/' + handle;
- else open.removeAttribute('href');
- document.querySelectorAll('nav a').forEach(link => link.hash = handle ? location.hash : '');
-}
-showInvite();
-addEventListener('hashchange', showInvite);
-const buttons=document.querySelectorAll('.answers button');
-buttons.forEach((b,i)=>b.onclick=()=>{
- buttons.forEach(x=>delete x.dataset.state);
- b.dataset.state=i===1?'right':'wrong';
- document.querySelector('#answer').textContent=i===1?"Genau! Das sagt man, wenn jemand in einer schwierigen Situation nicht hilft.":"Kartigel wollte helfen. Jetzt ist sein Freund allein. Versuch es noch einmal.";
-});
-</script></body></html>
+<section id="cards"><div class="wrap"><small>Wortkarten · A1</small><h2>Drei Wörter aus der Bäckerei</h2><p>Rate die Bedeutung, dreh die Karte um und hör dir das Wort an.</p>
+<div class="deck" data-back="Deutsch anzeigen" data-front="Karte umdrehen"><article class="card">
+        <button class="flip" aria-pressed="false" aria-label="Karte umdrehen · das Brötchen">
+        <span class="front"><img src="media/Roll.webp" width="146" height="146" loading="lazy" alt=""><strong lang="de">das Brötchen</strong></span>
+        <span class="back" hidden><strong>kleines Brot</strong><span lang="de">Ich nehme ein frisches Brötchen.</span><span>ein frisches Brötchen</span></span>
+        <span class="turn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 0 0-14-3L4 10m0-6v6h6M4 14a8 8 0 0 0 14 3l2-3m0 6v-6h-6"/></svg><span>Karte umdrehen</span></span></button><button type="button" class="sound" data-sound="Roll" aria-label="Auf Deutsch anhören · das Brötchen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12"/></svg></button></article><article class="card">
+        <button class="flip" aria-pressed="false" aria-label="Karte umdrehen · der Kaffee">
+        <span class="front"><img src="media/Coffee.webp" width="146" height="146" loading="lazy" alt=""><strong lang="de">der Kaffee</strong></span>
+        <span class="back" hidden><strong>heißes Getränk aus Kaffeebohnen</strong><span lang="de">Eine Tasse Kaffee, bitte!</span><span>eine Tasse Kaffee</span></span>
+        <span class="turn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 0 0-14-3L4 10m0-6v6h6M4 14a8 8 0 0 0 14 3l2-3m0 6v-6h-6"/></svg><span>Karte umdrehen</span></span></button><button type="button" class="sound" data-sound="Coffee" aria-label="Auf Deutsch anhören · der Kaffee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12"/></svg></button></article><article class="card">
+        <button class="flip" aria-pressed="false" aria-label="Karte umdrehen · die Karte">
+        <span class="front"><img src="media/Card.webp" width="146" height="146" loading="lazy" alt=""><strong lang="de">die Karte</strong></span>
+        <span class="back" hidden><strong>Karte zum Bezahlen</strong><span lang="de">Ich zahle mit der Karte.</span><span>mit der Karte zahlen</span></span>
+        <span class="turn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 0 0-14-3L4 10m0-6v6h6M4 14a8 8 0 0 0 14 3l2-3m0 6v-6h-6"/></svg><span>Karte umdrehen</span></span></button><button type="button" class="sound" data-sound="Card" aria-label="Auf Deutsch anhören · die Karte"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12"/></svg></button></article></div></div></section>
+<section id="lumi"><div class="wrap pair">
+<div class="rain"><img loading="lazy" src="media/Rain.webp" alt="Kartigel mit einem Schirm im Regen"><span aria-hidden="true">☂</span></div>
+<div><small>Redewendungen</small><h2 lang="de">jemanden im Regen stehen lassen <button type="button" class="sound" data-sound="rain" aria-label="Auf Deutsch anhören · jemanden im Regen stehen lassen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12"/></svg></button></h2>
+<p>Ein Freund wollte Kartigel beim Umzug helfen. Kartigel musste alle Kisten allein tragen. Was meint er mit diesem Satz?</p><div class="answers"><button type="button"><b>A</b> Du hast mich in den Regen eingeladen.</button><button type="button"><b>B</b> Du hast mich im Stich gelassen.</button><button type="button"><b>C</b> Du hast mir deinen Schirm geliehen.</button></div><p id="answer" role="status" data-yes="Genau! Es bedeutet, jemanden in einer schwierigen Situation allein zu lassen." data-hint="Tipp: Sein Freund hat sein Versprechen nicht gehalten. Versuch es noch einmal."></p></div></div></section>
+<section class="wrap pair" id="notes"><div><small>Heft scannen</small><h2>Vom Heft zur Lernkarte.</h2><p>Fotografiere in MitKarte eine Seite, wähle ein Wort und prüfe die Bedeutung. Probier hier das Beispiel aus.</p>
+<button class="cta scan" data-reset="Noch einmal" aria-expanded="false">Beispiel scannen</button></div>
+<div class="paper"><div lang="de">das Brötchen<br><mark>der Kaffee</mark><br>die Karte</div>
+<article hidden><small>Beispielkarte bereit</small><strong lang="de">der Kaffee <button type="button" class="sound" data-sound="Coffee" aria-label="Auf Deutsch anhören · der Kaffee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12"/></svg></button></strong>heißes Getränk aus Kaffeebohnen<p lang="de">Eine Tasse Kaffee, bitte!</p></article></div></section>
+<section id="exam"><div class="wrap pair"><div><small>A1 – C2</small><h2>Was üben wir heute?</h2><div class="skills"><button data-scene="reading" aria-pressed="true">Lesen</button>
+        <p id="reading-info">Lies den Text, beantworte die Fragen und finde die Hinweise im Text.</p><button data-scene="listening" aria-pressed="false">Hören</button>
+        <p id="listening-info" hidden>Hör dir einen Dialog an. Wiederhole einzelne Sätze oder reduziere beim Üben das Tempo.</p><button data-scene="writing" aria-pressed="false">Schreiben</button>
+        <p id="writing-info" hidden>Schreib eine kurze E-Mail und vergleiche sie mit einer Beispielantwort.</p><button data-scene="speaking" aria-pressed="false">Sprechen</button>
+        <p id="speaking-info" hidden>Antworte laut, prüfe das Transkript und entdecke passende Redemittel.</p><button data-scene="exam" aria-pressed="false">Prüfungstraining</button>
+        <p id="exam-info" hidden>Übe einen Teil oder mach einen Probetest mit Zeitlimit. Bewertungen offener Antworten sind Schätzungen.</p></div>
+<details><summary>Grammatik mit Beispielen</summary><p>Übe 80 Themen von A1 bis C2. Für sechs richtige Antworten von zehn bekommst du ein Häkchen.</p></details></div>
+<div class="stage"><video muted playsinline preload="none" poster="media/practice/reading.webp" aria-hidden="true"></video><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 0 0-14-3L4 10m0-6v6h6M4 14a8 8 0 0 0 14 3l2-3m0 6v-6h-6"/></svg> Animation abspielen</button></div></div></section>
+<section id="story" class="wrap"><small>Unsere Geschichte</small><h2>Unser erster Satz fiel an der Kasse.</h2><p>Wer in Deutschland Deutsch lernt, braucht manchmal nur einen einzigen Satz. Zum Beispiel, wenn man beim Bäcker an der Reihe ist. Diesem kleinen „Mit Karte, bitte!“ verdankt MitKarte seinen Namen. Wir wollen, dass du die Wörter aus deinem Heft beim nächsten Einkauf sicher verwenden kannst.</p>
+<p><strong>Geschlossene Beta fürs iPhone</strong></p><div class="actions"><a class="cta" href="https://www.youtube.com/@MitKarteApp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v14l12-7z" fill="currentColor"/></svg> Auf YouTube ansehen</a><a href="https://www.instagram.com/mitkarte.app/">Auf Instagram folgen ↗</a></div></section></main>
+<footer><div class="wrap"><a href="support-de.html">Hilfe</a><a href="privacy-de.html">Datenschutz</a><a href="mailto:support@mitkarte.app">support@mitkarte.app</a>
+<p>Kartigel-Bilder und deutsche Stimmen wurden mit KI-Unterstützung erstellt.<br>© 2026 RevHill Global Holdings LLC</p></div></footer>
+<div class="error" role="status"></div>
+</body></html>
