@@ -41,6 +41,7 @@ document.querySelectorAll('[data-sound]').forEach(button=>{
   if(same) return;
   $('.error').textContent='';
   $('.stage video').pause();
+  $('.idiom-film').pause();
   active=button;
   button.classList.add('playing');
   button.setAttribute('aria-label',document.body.dataset.stop);
@@ -112,3 +113,4 @@ document.querySelectorAll('[data-scene]').forEach(btn=>btn.onclick=()=>{
  scene(btn.dataset.scene,!reduced.matches);
 });
 $('.stage button').onclick=()=>scene($('[data-scene][aria-pressed=true]').dataset.scene,true);
+$('.idiom-film').addEventListener('play', stop);

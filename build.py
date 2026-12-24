@@ -11,7 +11,7 @@ Bir deyim dene|Try an idiom|Redewendung üben
 Kartla, lütfen!|By card, please.|Mit Karte, bitte!
 Kartigel fırında kartla ödeme yapıyor|Kartigel paying by card at the bakery|Kartigel bezahlt in der Bäckerei mit Karte
 Fırın|Bakery|Bäckerei
-Kartigel yağmurda şemsiyesini tutuyor|Kartigel holding an umbrella in the rain|Kartigel mit einem Schirm im Regen
+Kartigel yağmurda durakta bekliyor|Kartigel waiting at a bus stop in the rain|Kartigel wartet im Regen an der Bushaltestelle
 DEYİMLER|IDIOMS|REDEWENDUNGEN
 Kartigel arkadaşına ev taşırken yardım sözü verdi ama gelmedi. Arkadaşı ne demek istiyor?|Kartigel promised to help a friend move but never showed up. What does the friend mean?|Kartigel hat versprochen, beim Umzug zu helfen. Dann kommt er nicht. Was meint sein Freund?
 Beni yağmura çağırdın.|You invited me out in the rain.|Du hast mich in den Regen eingeladen.
@@ -27,14 +27,14 @@ A1’den C2’ye 80 konuyu örneklerle çalış. On sorudan altısını doğru y
 Sınav provası|Exam practice|Prüfungstraining
 Bir bölümü seç veya süreli denemeye gir. Konuşma dökümünü düzelt ve örnek yanıtlarla karşılaştır. Açık yanıtların puanı tahminidir.|Choose one section or take a timed mock exam. Correct your transcript and compare it with sample answers. Open responses receive estimated scores.|Übe einen Teil oder absolviere eine Prüfung auf Zeit. Korrigiere dein Transkript und vergleiche es mit Beispielantworten. Offene Antworten werden geschätzt.
 Kartigel’le tanış.|Meet Kartigel.|Lerne Kartigel kennen.
-MitKarte şu anda iPhone’da kapalı beta aşamasında. Kısa Almanca diyaloglar için YouTube’da, yeni dersler ve haberler için Instagram’da buluşalım.|MitKarte is in closed beta on iPhone. Watch short German conversations on YouTube and follow us on Instagram for lessons and news.|MitKarte ist in der geschlossenen Betaphase für das iPhone. Auf YouTube findest du kurze Dialoge auf Deutsch, auf Instagram neue Lektionen und Neuigkeiten.
+MitKarte artık App Store’da.|MitKarte is now on the App Store.|MitKarte ist jetzt im App Store.
 Instagram’da takip et|Follow on Instagram|Auf Instagram folgen
 Destek|Support|Hilfe
 Gizlilik|Privacy|Datenschutz
 Dil|Language|Sprache
 Kartigel el sallıyor|Kartigel waving|Kartigel winkt
 Arkadaş daveti|Friend invitation|Freundschaftseinladung
-MitKarte yüklüyse daveti açıp arkadaş ekleyebilirsin. Henüz yüklemediysen arkadaşından beta daveti iste. Kurulumdan sonra aynı bağlantıya dokun.|Open this invitation in MitKarte to add your friend. If you don’t have the app, ask your friend for a beta invite. Tap the original link again after installation.|Öffne die Einladung in MitKarte, um die Person hinzuzufügen. Wenn du die App noch nicht hast, bitte um eine Beta-Einladung. Tippe nach der Installation erneut auf den ursprünglichen Link.
+MitKarte yüklüyse daveti aç. Yüklü değilse uygulamayı App Store’dan indir ve kurulumdan sonra aynı davet bağlantısına tekrar dokun.|Open the invitation in MitKarte. If needed, download the app from the App Store and tap the same invitation link again after installation.|Öffne die Einladung in MitKarte. Falls nötig, lade die App aus dem App Store und tippe nach der Installation erneut auf denselben Einladungslink.
 MitKarte’de aç|Open in MitKarte|In MitKarte öffnen
 YouTube’da izle|Watch on YouTube|Auf YouTube ansehen
 """.splitlines()
@@ -89,8 +89,8 @@ speakText|Sesli yanıt ver, konuşma dökümünü kontrol et ve örnek kalıplar
 replay|Kutlamayı oynat|Play celebration|Animation abspielen
 story|İlk cümlemiz kasada başladı.|Our first phrase came from the checkout.|Unser erster Satz fiel an der Kasse.
 storyBody|Almanya’da Almanca öğrenirken bazen tek bir cümleye ihtiyacın var. Fırında sıra sana geldiğinde mesela. MitKarte adını o kısacık “Mit Karte, bitte!” anından aldı. Defterindeki kelimeyi bir sonraki alışverişinde rahatça söyleyebilmen için bu uygulamayı yaptık.|Sometimes, learning German in Germany comes down to a single sentence. Like when it’s your turn at the bakery. That little “Mit Karte, bitte!” moment gave MitKarte its name. We built the app to help you use the words in your notebook the next time you shop.|Wer in Deutschland Deutsch lernt, braucht manchmal nur einen einzigen Satz. Zum Beispiel, wenn man beim Bäcker an der Reihe ist. Diesem kleinen „Mit Karte, bitte!“ verdankt MitKarte seinen Namen. Wir wollen, dass du die Wörter aus deinem Heft beim nächsten Einkauf sicher verwenden kannst.
-beta|iPhone için kapalı beta|Closed beta for iPhone|Geschlossene Beta fürs iPhone
-credit|Kartigel görselleri ve Almanca sesler yapay zekâ desteğiyle hazırlandı.|Kartigel illustrations and German audio were created with AI assistance.|Kartigel-Bilder und deutsche Stimmen wurden mit KI-Unterstützung erstellt.
+download|App Store’dan indir|Download on the App Store|Im App Store laden
+credit|Kartigel görselleri, animasyonları ve Almanca sesler yapay zekâ desteğiyle hazırlandı.|Kartigel illustrations, animations and German audio were created with AI assistance.|Kartigel-Bilder, Animationen und deutsche Stimmen wurden mit KI-Unterstützung erstellt.
 menu|Menü|Menu|Menü
 """.splitlines()
 labels = {}
@@ -143,14 +143,14 @@ for i,(lang,suffix,flag,language) in enumerate(langs):
 <aside class="invitation wrap" hidden>
 <img src="media/Profile.webp" width="88" alt="">
 <div><small>{t[29]}</small><strong></strong><p>{t[30]}</p></div>
-<div><a class="cta" id="open">{t[31]} <span aria-hidden="true">↗</span></a><p><a id="legacy">{['Önceki sürümde aç','Open in previous version','In vorheriger Version öffnen'][i]}</a></p></div>
+<div><a class="cta" id="open">{t[31]} <span aria-hidden="true">↗</span></a><p><a id="legacy">{['Önceki sürümde aç','Open in previous version','In vorheriger Version öffnen'][i]}</a></p><a class="cta" href="https://apps.apple.com/de/app/mitkarte-deutsch-lernen/id6850357042">{u['download']} ↗</a></div>
 </aside>
 <section class="hero wrap pair">
 <div>
 <small><i></i>{u['hero']}</small>
 <h1 lang="de">Mit Karte,<br><em>bitte!<svg aria-hidden="true" viewBox="0 0 300 30"><path fill="#ffb932" d="M2 23Q108 -8 297 10L283 18Q155 10 5 30Z"/></svg></em></h1>
 <p>{u['lead']}</p>
-<div class="actions"><button class="cta" data-sound="ask pay" aria-label="{u['hear']}">{play}<span>{u['hear']}</span></button><a href="#cards">{u['try']} {arrow}</a></div>
+<div class="actions"><a class="cta" href="https://apps.apple.com/de/app/mitkarte-deutsch-lernen/id6850357042">{u['download']} ↗</a><button class="cta" data-sound="ask pay" aria-label="{u['hear']}">{play}<span>{u['hear']}</span></button><a href="#cards">{u['try']} {arrow}</a></div>
 </div>
 <figure><div class="photo"><img src="media/Cover.webp" fetchpriority="high" alt="{t[5]}"><b lang="de">Wie möchten Sie bezahlen?</b></div>
 <figcaption>{t[4]}</figcaption>
@@ -163,7 +163,7 @@ for i,(lang,suffix,flag,language) in enumerate(langs):
 <section id="cards"><div class="wrap"><small>{u['cards']} · A1</small><h2>{u['deck']}</h2><p>{u['see']}</p>
 <div class="deck" data-back="{u['back']}" data-front="{u['turn']}">{cards}</div></div></section>
 <section id="lumi"><div class="wrap pair">
-<div class="rain"><img loading="lazy" src="media/Rain.webp" alt="{t[7]}"><span aria-hidden="true">☂</span></div>
+<video class="idiom-film" controls playsinline preload="none" poster="media/rain-example.jpg" aria-label="{t[7]}" src="media/rain-example.mp4"><track kind="captions" src="media/rain-de.vtt" srclang="de" label="Deutsch" default></video>
 <div><small>{u['idioms']}</small><h2 lang="de">jemanden im Regen stehen lassen {audio('rain','jemanden im Regen stehen lassen')}</h2>
 <p>{u['quiz']}</p><div class="answers">{answers}</div><p id="answer" role="status" data-yes="{u['yes']}" data-hint="{u['hint']}"></p></div></div></section>
 <section class="wrap pair" id="notes"><div><small>{u['notes']}</small><h2>{u['scanTitle']}</h2><p>{u['scanBody']}</p>
@@ -174,7 +174,7 @@ for i,(lang,suffix,flag,language) in enumerate(langs):
 <details><summary>{t[18]}</summary><p>{t[19]}</p></details></div>
 <div class="stage"><video muted playsinline preload="none" poster="media/practice/reading.webp" aria-hidden="true"></video><button>{revolve} {u['replay']}</button></div></div></section>
 <section id="story" class="wrap"><small>{u['us']}</small><h2>{u['story']}</h2><p>{u['storyBody']}</p>
-<p><strong>{u['beta']}</strong></p><div class="actions"><a class="cta" href="{yt}">{play} {t[32]}</a><a href="{ig}">{t[24]} ↗</a></div></section></main>
+<div class="actions"><a class="cta" href="https://apps.apple.com/de/app/mitkarte-deutsch-lernen/id6850357042">{u['download']} ↗</a><a href="{yt}">{play} {t[32]}</a><a href="{ig}">{t[24]} ↗</a></div></section></main>
 <footer><div class="wrap"><a href="support{suffix}.html">{t[25]}</a><a href="privacy{suffix}.html">{t[26]}</a><a href="mailto:support@mitkarte.app">support@mitkarte.app</a>
 <p>{u['credit']}<br>© 2026 RevHill Global Holdings LLC</p></div></footer>
 <div class="error" role="status"></div>

@@ -41,8 +41,8 @@ p{margin:14px 0 26px}
 .actions a:not(.cta){color:var(--blue)}
 figure{background:white;padding:14px 14px 0;margin:0 auto;width:91%;transform:rotate(3deg);border-radius:6px;box-shadow:0 20px 34px #5b380e21,0 2px 6px #44220018;position:relative}
 figure:before{content:'';position:absolute;left:30%;top:-19px;width:40%;height:43px;transform:rotate(-8deg);background:#ffd264c9;z-index:1;clip-path:polygon(0 0,100% 0,99% 28%,100% 52%,98% 75%,100% 100%,0 100%,1% 72%,0 49%,1% 25%)}
-.photo,.rain{position:relative;overflow:hidden}
-.photo img,.rain img{width:100%;display:block}
+.photo{position:relative;overflow:hidden}
+.photo img{width:100%;display:block}
 .photo img{aspect-ratio:1/1.08;object-fit:cover;object-position:50% 62%;transition:transform .6s}
 .photo b{position:absolute;top:8%;left:0;width:100%;color:white;text-align:center;font:700 clamp(20px,2.5vw,33px) Caveat,cursive;transform:rotate(-4deg)}
 [data-line=ask] .photo b{color:var(--gold)}
@@ -72,11 +72,6 @@ strong{font-size:clamp(23px,2.3vw,32px);letter-spacing:-.035em;font-weight:950}
 .playing:before{content:'';width:14px;height:14px;background:currentColor;border-radius:2px}
 #lumi,footer{background:var(--ink);color:white}
 #lumi small,#answer,footer a:hover{color:#ffda74}
-.rain{border-radius:50% 50% 12px 12px;width:90%;margin:auto}
-.rain span{position:absolute;top:6%;color:#ffda74;font-size:64px;left:45%;transition:transform .6s}
-.rain:after{content:'';position:absolute;inset:-60px;background:radial-gradient(ellipse 1px 5px,#ffffff69,transparent) 0 0/39px 59px;transform:skewX(-12deg);animation:rain .55s linear infinite}
-.sun .rain:after{animation:none;background:radial-gradient(circle at 50% 20%,#ffc43977,transparent 55%)}
-.sun .rain span{transform:rotate(-30deg) scaleX(.24)}
 .answers{display:grid;gap:10px}
 .answers button{color:white;justify-content:flex-start;text-align:start;padding:10px 14px;background:#ffffff14;border-radius:14px;gap:15px}
 .answers b{border-radius:50%;padding:5px 10px;background:#ffffff1a}
@@ -84,7 +79,6 @@ strong{font-size:clamp(23px,2.3vw,32px);letter-spacing:-.035em;font-weight:950}
 .answers .right{background:#07795e}
 .answers .wrong{background:#983756}
 #answer{min-height:3em;margin-bottom:0}
-@keyframes rain{to{background-position:0 59px}}
 @keyframes open{from{transform:perspective(500px) rotateY(-36deg);opacity:.2}}
 .paper{display:grid;place-items:center;min-height:320px;transform:rotate(3deg);background:linear-gradient(90deg,transparent 11%,#f79494 11% 11.3%,transparent 11.3%),repeating-linear-gradient(white 0 49px,#a4bfed 49px 50px);box-shadow:0 6px 24px #20224420}
 .paper div{font:700 clamp(34px,4vw,47px)/50px Caveat,cursive;transform:rotate(-4deg)}
@@ -112,12 +106,12 @@ header{gap:12px;padding:15px 0}.brand{font-size:23px}.brand img{width:36px;heigh
 header summary{padding:0 8px;gap:4px}.mobile summary{width:44px}.languages nav{right:-40px}
 section,.hero{padding:55px 0}.hero{padding-top:30px}
 h1{font-size:min(17vw,95px);margin:18px 0 32px}
-figure,.rain,.paper,.stage{max-width:440px;margin:auto}
+figure,.paper,.stage{max-width:440px;margin:auto}
 .photo b{font-size:min(6vw,30px)}figcaption{font-size:26px}
 .deck{gap:24px}.flip{min-height:240px;padding:18px 10px}.front img{width:120px;height:120px}
 .actions{gap:13px}.actions>*{font-size:15px}
-.rain{max-width:290px}.paper{width:94%}.stage{width:100%}
 }
 @media(max-width:370px){header{gap:5px}.brand{font-size:19px}.wrap{width:92%}.hero .actions{gap:10px}.hero .cta{padding:13px}.hero .actions>*{font-size:14px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:after{transition:none!important;animation:none!important}}
 .brand img{border-radius:24%}.hero h1{letter-spacing:-.04em}.pair>*{min-width:0}h2{overflow-wrap:anywhere}
+.idiom-film{display:block;width:min(100%,340px);aspect-ratio:9/16;margin:auto;border-radius:26px;background:#182039}.hero .actions>a.cta{background:#171c3f;box-shadow:0 4px #080c22}
